@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>فیلم‌باز</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101010;color:#f5f5f5;font-family:Tahoma,Arial,sans-serif}
+header{padding:22px 18px;background:linear-gradient(120deg,#171717,#29200d);border-bottom:1px solid #6f551b}
+h1{margin:0;color:#e5bd59;font-size:28px}header p{margin:8px 0 0;color:#c8c0ad}
+main{padding:16px;max-width:900px;margin:auto}.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+input,select{background:#202020;color:white;border:1px solid #555;border-radius:10px;padding:12px;min-width:0}
+input{flex:1}button{background:#d6ad49;color:#17120a;border:0;border-radius:10px;padding:12px 16px;font-weight:bold}
+h2{font-size:18px;color:#e5bd59;margin-top:24px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
+.movie{background:#1c1c1c;border:1px solid #39332a;border-radius:14px;overflow:hidden}
+.poster{height:150px;background:linear-gradient(145deg,#4b3b19,#171717);display:grid;place-items:center;color:#e5bd59;font-size:36px}
+.movie div:last-child{padding:10px}.movie p{color:#aaa;font-size:12px;margin:6px 0}
+.panel{background:#1b1b1b;border:1px solid #393939;border-radius:14px;padding:14px;margin-top:20px}
+small{color:#aaa}.hidden{display:none}video{width:100%;margin-top:12px;background:#000;border-radius:12px}
+footer{text-align:center;color:#777;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header><h1>فیلم‌باز</h1><p>فیلم و سریال، همیشه همراه تو</p></header>
+<main>
+<div class="tools">
+<input id="search" placeholder="جست‌وجوی فیلم یا سریال..." aria-label="جست‌وجو">
+<select id="category"><option value="همه">همه دسته‌ها</option><option>ایرانی</option><option>خارجی</option><option>سریال</option></select>
+</div>
+<h2>پیشنهادهای فیلم‌باز</h2>
+<div id="catalog" class="grid"></div>
+<div class="panel">
+<h2>پخش آنلاین</h2>
+<p id="now">برای پخش، یک عنوان را انتخاب کن. این نسخه آزمایشی است.</p>
+<video id="player" controls playsinline></video>
+<small>فقط نشانی ویدیوهایی را وارد کن که مالک آن هستی یا اجازه پخش و دانلودشان را داری.</small>
+</div>
+<div class="panel">
+<h2>مدیریت مدیر</h2>
+<p><small>این فرم فقط برای آزمایش روی همین دستگاه است و ورود امن یا ذخیره‌سازی آنلاین ندارد.</small></p>
+<div class="tools"><input id="adminTitle" placeholder="نام فیلم"><input id="adminUrl" placeholder="نشانی مستقیم فایل ویدیو (اختیاری)"></div>
+<div class="tools"><select id="adminCat"><option>ایرانی</option><option>خارجی</option><option>سریال</option></select><button id="add">افزودن عنوان آزمایشی</button></div>
+</div>
+</main>
+<footer>فیلم‌باز • نسخه اولیه آزمایشی</footer>
+<script>
+const defaults=[
+ {title:"نمونه فیلم ایرانی",cat:"ایرانی",url:""},
+ {title:"نمونه فیلم خارجی",cat:"خارجی",url:""},
+ {title:"نمونه سریال",cat:"سریال",url:""}
+];
+let items=JSON.parse(localStorage.getItem("filmbaz-items")||"null")||defaults;
+function save(){localStorage.setItem("filmbaz-items",JSON.stringify(items))}
+function render(){
+ const q=document.getElementById("search").value.trim().toLowerCase(), c=document.getElementById("category").value;
+ const list=items.filter(x=>(c==="همه"||x.cat===c)&&x.title.toLowerCase().includes(q));
+ document.getElementById("catalog").innerHTML=list.map((x,i)=>`<article class="movie"><div class="poster">▶</div><div><b>${escapeHtml(x.title)}</b><p>${escapeHtml(x.cat)}</p><button onclick="playItem(${items.indexOf(x)})">تماشا</button></div></article>`).join("")||"<small>موردی پیدا نشد.</small>";
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+window.playItem=i=>{const x=items[i];document.getElementById("now").textContent=x.title;if(x.url)document.getElementById("player").src=x.url;else document.getElementById("now").textContent=x.title+" — هنوز فایل پخش برای این عنوان ثبت نشده است."};
+document.getElementById("add").onclick=()=>{const title=document.getElementById("adminTitle").value.trim();if(!title)return alert("نام فیلم را وارد کن");items.push({title,cat:document.getElementById("adminCat").value,url:document.getElementById("adminUrl").value.trim()});save();render();document.getElementById("adminTitle").value="";document.getElementById("adminUrl").value=""};
+document.getElementById("search").oninput=render;document.getElementById("category").onchange=render;render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
+</script>
+</body></html>
