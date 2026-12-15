@@ -1,41 +1,143 @@
 
-const CACHE = 'filmbaz-shell-v2';
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فیلم‌باز</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Tahoma,Arial}
+header{padding:25px;background:#29200d}
+h1{color:#e5bd59;margin:0}
+main{padding:16px}
+input,select{padding:12px;background:#222;color:white;border:1px solid #555;border-radius:8px;width:100%;margin:5px 0}
+button{padding:12px;background:#d6ad49;color:#17120a;border:0;border-radius:8px;font-weight:bold;margin:5px 0}
+h2{color:#e5bd59}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.movie{background:#222;padding:12px;border-radius:12px}
+.poster{height:110px;background:#403116;display:grid;place-items:center;font-size:35px;color:#e5bd59}
+.panel{background:#202020;padding:15px;border-radius:12px;margin-top:20px}
+video{width:100%;margin-top:10px}
+</style>
+</head>
+<body>
 
-const FILES = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './icon.svg'
+<header>
+<h1>فیلم‌باز 🎬</h1>
+<p>فیلم و سریال، همیشه همراه تو</p>
+</header>
+
+<main>
+
+<input id="search" placeholder="جست‌وجوی فیلم">
+
+<select id="category">
+<option value="همه">همه دسته‌ها</option>
+<option>ایرانی</option>
+<option>خارجی</option>
+<option>سریال</option>
+</select>
+
+<h2>فیلم‌های پیشنهادی</h2>
+<div id="catalog" class="grid"></div>
+
+<div class="panel">
+<h2>پخش فیلم</h2>
+<p id="now">یک فیلم انتخاب کن</p>
+<video id="player" controls playsinline></video>
+</div>
+
+<div class="panel">
+<h2>مدیریت فیلم‌ها</h2>
+<input id="adminTitle" placeholder="نام فیلم">
+<input id="adminUrl" placeholder="آدرس فایل ویدیو">
+
+<select id="adminCat">
+<option>ایرانی</option>
+<option>خارجی</option>
+<option>سریال</option>
+</select>
+
+<button id="add">افزودن فیلم</button>
+</div>
+
+</main>
+
+<script>
+const defaults=[
+{title:"نمونه فیلم ایرانی",cat:"ایرانی",url:""},
+{title:"نمونه فیلم خارجی",cat:"خارجی",url:""},
+{title:"نمونه سریال",cat:"سریال",url:""}
 ];
 
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE).then(cache => cache.addAll(FILES))
-  );
-  self.skipWaiting();
+let items;
+try{
+items=JSON.parse(localStorage.getItem("filmbaz-items"))||defaults;
+}catch(e){
+items=defaults;
+}
+
+function save(){
+localStorage.setItem("filmbaz-items",JSON.stringify(items));
+}
+
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let c=document.getElementById("category").value;
+
+let list=items.map((x,i)=>({...x,index:i}))
+.filter(x=>(c==="همه"||x.cat===c)&&x.title.toLowerCase().includes(q));
+
+document.getElementById("catalog").innerHTML=list.map(x=>`
+<div class="movie">
+<div class="poster">▶</div>
+<b>${safe(x.title)}</b>
+<p>${safe(x.cat)}</p>
+<button onclick="playItem(${x.index})">تماشا</button>
+</div>
+`).join("")||"فیلمی پیدا نشد";
+}
+
+function safe(s){
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+window.playItem=i=>{
+let x=items[i];
+document.getElementById("now").textContent=x.title;
+let p=document.getElementById("player");
+if(x.url){
+p.src=x.url;
+}else{
+p.removeAttribute("src");
+p.load();
+document.getElementById("now").textContent+=" - فایل ثبت نشده";
+}
+};
+
+document.getElementById("add").onclick=()=>{
+let title=document.getElementById("adminTitle").value.trim();
+if(!title)return alert("نام فیلم را وارد کن");
+
+items.push({
+title:title,
+cat:document.getElementById("adminCat").value,
+url:document.getElementById("adminUrl").value.trim()
 });
 
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(key =>
-            key.startsWith('filmbaz-shell-') && key !== CACHE
-          )
-          .map(key => caches.delete(key))
-      )
-    )
-  );
-  self.clients.claim();
-});
+save();
+render();
+document.getElementById("adminTitle").value="";
+document.getElementById("adminUrl").value="";
+};
 
-self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
+document.getElementById("search").oninput=render;
+document.getElementById("category").onchange=render;
+render();
+</script>
 
-  event.respondWith(
-    caches.match(event.request).then(cached => {
-      return cached || fetch(event.request);
-    })
-  );
-});
+</body>
+</html>
