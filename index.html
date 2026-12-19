@@ -1,173 +1,217 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
 <title>فیلم‌باز</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:white;font-family:Tahoma,Arial}
-header{padding:25px;background:#29200d}
-h1{color:#e5bd59;margin:0}
-main{padding:16px}
-input,select{padding:12px;background:#222;color:white;border:1px solid #555;border-radius:8px;width:100%;margin:5px 0}
-button{padding:12px;background:#d6ad49;color:#17120a;border:0;border-radius:8px;font-weight:bold;margin:5px 0}
-h2{color:#e5bd59}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.movie{background:#222;padding:12px;border-radius:12px}
-.poster{height:110px;background:#403116;display:grid;place-items:center;font-size:35px;color:#e5bd59}
-.panel{background:#202020;padding:15px;border-radius:12px;margin-top:20px}
-video{width:100%;margin-top:10px;background:#000}
-.hint{color:#bbb;font-size:12px}
+body{margin:0;background:#101010;color:#f5f5f5;font-family:Tahoma,Arial,sans-serif}
+header{padding:24px 18px;background:linear-gradient(120deg,#171717,#29200d);border-bottom:1px solid #6f551b}
+h1{color:#e5bd59;margin:0;font-size:27px}
+header p{color:#ccc;margin:9px 0 0}
+main{max-width:900px;margin:auto;padding:16px}
+input,select{padding:12px;background:#222;color:white;border:1px solid #555;border-radius:9px;width:100%;margin:5px 0;font:inherit}
+button{padding:11px 14px;background:#d6ad49;color:#17120a;border:0;border-radius:8px;font-weight:bold;margin:5px 0;font:inherit;cursor:pointer}
+button.secondary{background:#333;color:#eee;border:1px solid #555}
+button.danger{background:#642626;color:#fff}
+h2{color:#e5bd59;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.movie,.panel{background:#202020;padding:13px;border:1px solid #333;border-radius:12px}
+.poster{height:95px;background:linear-gradient(135deg,#302719,#171717);display:grid;place-items:center;font-size:34px;color:#e5bd59;border-radius:8px;margin-bottom:10px}
+.movie b{display:block;overflow-wrap:anywhere}
+.movie p{color:#bbb;font-size:13px;margin:7px 0}
+.movie button{width:100%}
+.panel{margin-top:20px}
+video{width:100%;margin-top:10px;background:#000;border-radius:8px;max-height:65vh}
+.hint{color:#bbb;font-size:12px;line-height:1.8}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1}
+#status{color:#e5bd59;min-height:22px;font-size:13px}
+.empty{color:#aaa;padding:18px 4px;text-align:center;grid-column:1/-1}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>فیلم‌باز 🎬</h1>
-<p>فیلم و سریال، همیشه همراه تو</p>
+  <h1>فیلم‌باز 🎬</h1>
+  <p>فیلم و سریال، همیشه همراه تو</p>
 </header>
-
 <main>
+  <input id="search" placeholder="جست‌وجوی فیلم" autocomplete="off">
+  <select id="category">
+    <option value="همه">همه دسته‌ها</option>
+    <option value="ایرانی">ایرانی</option>
+    <option value="خارجی">خارجی</option>
+    <option value="سریال">سریال</option>
+  </select>
 
-<input id="search" placeholder="جست‌وجوی فیلم">
+  <h2>کتابخانه فیلم‌های من</h2>
+  <div id="catalog" class="grid"><div class="empty">در حال بارگذاری…</div></div>
 
-<select id="category">
-<option value="همه">همه دسته‌ها</option>
-<option>ایرانی</option>
-<option>خارجی</option>
-<option>سریال</option>
-</select>
+  <div class="panel">
+    <h2>پخش فیلم</h2>
+    <p id="now">یک فیلم انتخاب کن</p>
+    <video id="player" controls playsinline preload="metadata"></video>
+  </div>
 
-<h2>فیلم‌های پیشنهادی</h2>
-<div id="catalog" class="grid"></div>
-
-<div class="panel">
-<h2>پخش فیلم</h2>
-<p id="now">یک فیلم انتخاب کن</p>
-<video id="player" controls playsinline></video>
-</div>
-
-<div class="panel">
-<h2>مدیریت فیلم‌ها</h2>
-
-<input id="adminTitle" placeholder="نام فیلم">
-
-<select id="adminCat">
-<option>ایرانی</option>
-<option>خارجی</option>
-<option>سریال</option>
-</select>
-
-<p>انتخاب فایل ویدئویی از گوشی:</p>
-<input id="videoFile" type="file" accept="video/*">
-
-<p id="fileName" class="hint">هنوز فایلی انتخاب نشده</p>
-
-<button id="add">افزودن فیلم</button>
-</div>
-
+  <div class="panel">
+    <h2>افزودن فیلم به کتابخانه</h2>
+    <input id="adminTitle" placeholder="نام فیلم">
+    <select id="adminCat">
+      <option>ایرانی</option>
+      <option>خارجی</option>
+      <option>سریال</option>
+    </select>
+    <p class="hint">فایل ویدئویی را از حافظه گوشی انتخاب کن. فایل در حافظه داخلی مرورگر برنامه ذخیره می‌شود و برای پخش دوباره به اینترنت نیاز ندارد.</p>
+    <input id="videoFile" type="file" accept="video/*">
+    <p id="fileName" class="hint">هنوز فایلی انتخاب نشده</p>
+    <button id="add">ذخیره فیلم</button>
+    <p id="status" role="status"></p>
+    <p class="hint">نکته: فضای خالی گوشی و محدودیت مرورگر مهم است. حذف داده‌های مرورگر یا پاک‌کردن اطلاعات برنامه می‌تواند کتابخانه محلی را پاک کند. از فایل‌های اصلی فیلم‌ها نسخه پشتیبان نگه دار.</p>
+  </div>
 </main>
-
 <script>
-const defaults=[
-{title:"نمونه فیلم ایرانی",cat:"ایرانی",url:""},
-{title:"نمونه فیلم خارجی",cat:"خارجی",url:""},
-{title:"نمونه سریال",cat:"سریال",url:""}
-];
+"use strict";
+const DB_NAME = "filmbaz-library";
+const DB_VERSION = 1;
+const STORE = "movies";
+const $ = id => document.getElementById(id);
+let db;
+let selectedFile = null;
+let playerUrl = null;
+let movies = [];
 
-let items=defaults.map(x=>({...x}));
-let selectedFile=null;
-let playerUrl=null;
-
-const $=id=>document.getElementById(id);
-
-$("videoFile").onchange=()=>{
-selectedFile=$("videoFile").files[0]||null;
-$("fileName").textContent=selectedFile
-? "فایل انتخاب شد: "+selectedFile.name
-: "هنوز فایلی انتخاب نشده";
-};
-
-function safe(s){
-return String(s).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+function openDatabase(){
+  return new Promise((resolve,reject)=>{
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+    request.onupgradeneeded = () => {
+      const database = request.result;
+      if(!database.objectStoreNames.contains(STORE)){
+        const store = database.createObjectStore(STORE,{keyPath:"id",autoIncrement:true});
+        store.createIndex("title","title",{unique:false});
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
 }
-
+function transaction(mode, action){
+  return new Promise((resolve,reject)=>{
+    const tx = db.transaction(STORE,mode);
+    const store = tx.objectStore(STORE);
+    let request;
+    try{ request = action(store); }catch(error){ reject(error); return; }
+    tx.oncomplete = () => resolve(request ? request.result : undefined);
+    tx.onerror = tx.onabort = () => reject(tx.error || new Error("خطا در ذخیره‌سازی"));
+  });
+}
+async function loadMovies(){
+  movies = await transaction("readonly",store=>store.getAll());
+  render();
+}
+function safe(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
+}
 function render(){
-let q=$("search").value.toLowerCase();
-let c=$("category").value;
-
-let list=items.map((x,i)=>({...x,index:i}))
-.filter(x=>(c==="همه"||x.cat===c)&&x.title.toLowerCase().includes(q));
-
-$("catalog").innerHTML=list.map(x=>`
-<div class="movie">
-<div class="poster">▶</div>
-<b>${safe(x.title)}</b>
-<p>${safe(x.cat)}</p>
-<button onclick="playItem(${x.index})">تماشا</button>
-</div>
-`).join("")||"فیلمی پیدا نشد";
+  const query = $("search").value.trim().toLocaleLowerCase("fa");
+  const category = $("category").value;
+  const list = movies.filter(movie =>
+    (category==="همه" || movie.category===category) &&
+    movie.title.toLocaleLowerCase("fa").includes(query)
+  );
+  $("catalog").innerHTML = list.length ? list.map(movie=>`
+    <article class="movie">
+      <div class="poster">▶</div>
+      <b>${safe(movie.title)}</b>
+      <p>${safe(movie.category)} · ${formatSize(movie.size)}</p>
+      <button onclick="playMovie(${movie.id})">تماشا</button>
+      <button class="danger" onclick="deleteMovie(${movie.id})">حذف فیلم</button>
+    </article>
+  `).join("") : '<div class="empty">هنوز فیلمی در این دسته نیست.</div>';
 }
-
-window.playItem=i=>{
-let x=items[i];
-$("now").textContent=x.title;
-let p=$("player");
-
-if(playerUrl){
-URL.revokeObjectURL(playerUrl);
-playerUrl=null;
+function formatSize(bytes){
+  if(!bytes) return "حجم نامشخص";
+  return bytes >= 1073741824 ? (bytes/1073741824).toFixed(1)+" گیگابایت" : (bytes/1048576).toFixed(0)+" مگابایت";
 }
-
-if(x.file){
-playerUrl=URL.createObjectURL(x.file);
-p.src=playerUrl;
-p.play().catch(()=>{});
-}else{
-p.removeAttribute("src");
-p.load();
-$("now").textContent+=" - فایل ثبت نشده";
-}
+window.playMovie = async id => {
+  const movie = movies.find(item=>item.id===id);
+  if(!movie) return;
+  if(playerUrl) URL.revokeObjectURL(playerUrl);
+  playerUrl = URL.createObjectURL(movie.file);
+  $("player").src = playerUrl;
+  $("now").textContent = movie.title;
+  $("player").load();
+  $("player").play().catch(()=>{});
 };
-
-$("add").onclick=()=>{
-let title=$("adminTitle").value.trim();
-
-if(!title){
-alert("نام فیلم را وارد کن");
-return;
-}
-
-if(!selectedFile){
-alert("ابتدا فایل ویدئو را از گوشی انتخاب کن");
-return;
-}
-
-items.push({
-title:title,
-cat:$("adminCat").value,
-file:selectedFile
+window.deleteMovie = async id => {
+  const movie = movies.find(item=>item.id===id);
+  if(!movie || !confirm(`فیلم «${movie.title}» حذف شود؟`)) return;
+  try{
+    await transaction("readwrite",store=>store.delete(id));
+    if($("now").textContent===movie.title){
+      $("player").pause();
+      $("player").removeAttribute("src");
+      $("player").load();
+      $("now").textContent="یک فیلم انتخاب کن";
+      if(playerUrl) URL.revokeObjectURL(playerUrl);
+      playerUrl=null;
+    }
+    await loadMovies();
+    $("status").textContent="فیلم حذف شد.";
+  }catch(error){ $("status").textContent="حذف انجام نشد: "+error.message; }
+};
+$("videoFile").addEventListener("change",()=>{
+  selectedFile = $("videoFile").files[0] || null;
+  $("fileName").textContent = selectedFile
+    ? `فایل انتخاب شد: ${selectedFile.name} (${formatSize(selectedFile.size)})`
+    : "هنوز فایلی انتخاب نشده";
 });
-
-render();
-
-$("adminTitle").value="";
-$("videoFile").value="";
-$("fileName").textContent="هنوز فایلی انتخاب نشده";
-selectedFile=null;
-
-alert("فیلم به فهرست اضافه شد");
-};
-
-$("search").oninput=render;
-$("category").onchange=render;
-
-render();
+$("add").addEventListener("click",async()=>{
+  const title = $("adminTitle").value.trim();
+  if(!title){ alert("نام فیلم را وارد کن"); return; }
+  if(!selectedFile){ alert("ابتدا فایل ویدئویی را انتخاب کن"); return; }
+  if(!selectedFile.type.startsWith("video/")){ alert("لطفاً یک فایل ویدئویی انتخاب کن"); return; }
+  $("add").disabled = true;
+  $("status").textContent = "در حال ذخیره فیلم…";
+  try{
+    await transaction("readwrite",store=>store.add({
+      title,
+      category:$("adminCat").value,
+      file:selectedFile,
+      size:selectedFile.size,
+      addedAt:Date.now()
+    }));
+    $("adminTitle").value="";
+    $("videoFile").value="";
+    $("fileName").textContent="هنوز فایلی انتخاب نشده";
+    selectedFile=null;
+    await loadMovies();
+    $("status").textContent="فیلم با موفقیت در کتابخانه گوشی ذخیره شد.";
+  }catch(error){
+    $("status").textContent = "ذخیره انجام نشد. ممکن است فضای کافی نداشته باشی. "+error.message;
+  }finally{
+    $("add").disabled = false;
+  }
+});
+$("search").addEventListener("input",render);
+$("category").addEventListener("change",render);
+(async()=>{
+  try{
+    db = await openDatabase();
+    if(navigator.storage && navigator.storage.persist){
+      try{ await navigator.storage.persist(); }catch(_){}
+    }
+    await loadMovies();
+    $("status").textContent = "کتابخانه آماده است.";
+  }catch(error){
+    $("catalog").innerHTML='<div class="empty">حافظه برنامه باز نشد. لطفاً برنامه را در مرورگر به‌روز باز کن.</div>';
+    $("status").textContent="خطای حافظه: "+error.message;
+  }
+})();
 </script>
-
 </body>
 </html>
