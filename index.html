@@ -7,57 +7,83 @@
 <title>فیلم‌باز</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:#f5f5f5;font-family:Tahoma,Arial,sans-serif}
-header{padding:24px 18px;background:linear-gradient(120deg,#171717,#29200d);border-bottom:1px solid #6f551b}
-h1{color:#e5bd59;margin:0;font-size:27px}
-header p{color:#ccc;margin:9px 0 0}
-main{max-width:900px;margin:auto;padding:16px}
-input,select{padding:12px;background:#222;color:white;border:1px solid #555;border-radius:9px;width:100%;margin:5px 0;font:inherit}
-button{padding:11px 14px;background:#d6ad49;color:#17120a;border:0;border-radius:8px;font-weight:bold;margin:5px 0;font:inherit;cursor:pointer}
-button.secondary{background:#333;color:#eee;border:1px solid #555}
+:root{--gold:#e5bd59;--gold2:#b88a2c;--bg:#0d0d0f;--panel:#19191c;--line:#333238;--muted:#aaa}
+body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Tahoma,Arial,sans-serif}
+header{padding:26px 18px 22px;background:radial-gradient(ellipse at 85% 0%,#493817 0%,transparent 48%),linear-gradient(120deg,#111114,#211b10);border-bottom:1px solid #604a20}
+.head-inner,main{max-width:960px;margin:auto}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#f1d27c,#9b7021);color:#17120a;font-size:25px;box-shadow:0 5px 20px #0008}
+h1{color:var(--gold);margin:0;font-size:28px;letter-spacing:-1px}
+header p{color:#c9c2b4;margin:8px 0 0;font-size:13px}
+.header-note{margin-top:20px;padding:13px 15px;border:1px solid #5a4828;border-radius:13px;background:#15130fbb;color:#e8d9b7;font-size:13px;line-height:1.9}
+main{padding:17px}
+.toolbar{display:grid;grid-template-columns:1fr;gap:9px;margin:2px 0 20px}
+input,select{padding:13px 14px;background:#1b1b1f;color:white;border:1px solid #414047;border-radius:11px;width:100%;margin:0;font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--gold2)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 13px}
+h2{color:var(--gold);font-size:18px;margin:0}
+.count{font-size:11px;color:#cdb778;background:#292316;border:1px solid #4a3b1e;padding:5px 9px;border-radius:30px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.movie,.panel{background:linear-gradient(160deg,#202024,#171719);padding:11px;border:1px solid var(--line);border-radius:14px;min-width:0}
+.movie{box-shadow:0 5px 16px #0003}
+.poster{height:174px;background:linear-gradient(135deg,#302719,#171717);display:grid;place-items:center;font-size:34px;color:var(--gold);border-radius:9px;margin-bottom:11px;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.movie b{display:block;overflow-wrap:anywhere;font-size:14px;line-height:1.7}
+.movie p{color:var(--muted);font-size:11px;margin:5px 0 9px}
+button{padding:11px 13px;background:linear-gradient(135deg,#efd17b,#bd9138);color:#17120a;border:0;border-radius:9px;font-weight:bold;margin:4px 0;font:inherit;cursor:pointer}
+button.secondary{background:#303035;color:#eee;border:1px solid #49484e}
 button.danger{background:#642626;color:#fff}
-h2{color:#e5bd59;font-size:19px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.movie,.panel{background:#202020;padding:13px;border:1px solid #333;border-radius:12px}
-.poster{height:150px;background:linear-gradient(135deg,#302719,#171717);display:grid;place-items:center;font-size:34px;color:#e5bd59;border-radius:8px;margin-bottom:10px;overflow:hidden}.poster img{width:100%;height:100%;object-fit:cover;display:block}
-.movie b{display:block;overflow-wrap:anywhere}
-.movie p{color:#bbb;font-size:13px;margin:7px 0}
-.movie button{width:100%}
-.panel{margin-top:20px}
-video{width:100%;margin-top:10px;background:#000;border-radius:8px;max-height:65vh}
-.hint{color:#bbb;font-size:12px;line-height:1.8}
+.movie button{width:100%;font-size:12px}
+.panel{margin-top:20px;padding:15px}
+.panel h2{margin-bottom:12px}
+video{width:100%;margin-top:10px;background:#000;border-radius:10px;max-height:65vh}
+#now{color:#ddd;font-size:13px}
+.hint{color:#aaa;font-size:12px;line-height:1.9}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row>*{flex:1}
-#status{color:#e5bd59;min-height:22px;font-size:13px}
-.empty{color:#aaa;padding:18px 4px;text-align:center;grid-column:1/-1}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#status{color:var(--gold);min-height:22px;font-size:13px}
+.empty{color:#aaa;padding:25px 8px;text-align:center;grid-column:1/-1;background:#171719;border:1px dashed #3c3a3e;border-radius:12px}
+label{display:block;margin-top:8px}
+#add{width:100%;margin-top:10px}
+@media(min-width:600px){.toolbar{grid-template-columns:1.5fr 1fr}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:220px}}
+@media(min-width:850px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header>
-  <h1>فیلم‌باز 🎬</h1>
-  <p>فیلم و سریال، همیشه همراه تو</p>
+  <div class="head-inner">
+    <div class="brand">
+      <div class="brand-mark">▶</div>
+      <div><h1>فیلم‌باز</h1><p>سینمای شخصی تو، همیشه همراه تو 🎬</p></div>
+    </div>
+    <div class="header-note">به کتابخانه فیلم‌های خودت خوش اومدی؛ فیلم‌هات رو اضافه کن، پوستر بذار و هر زمان خواستی تماشا کن.</div>
+  </div>
 </header>
 <main>
-  <input id="search" placeholder="جست‌وجوی فیلم" autocomplete="off">
-  <select id="category">
-    <option value="همه">همه دسته‌ها</option>
-    <option value="ایرانی">ایرانی</option>
-    <option value="خارجی">خارجی</option>
-    <option value="سریال">سریال</option>
-  </select>
+  <div class="toolbar">
+    <input id="search" placeholder="🔎 جست‌وجوی نام فیلم..." autocomplete="off">
+    <select id="category">
+      <option value="همه">همه دسته‌ها</option>
+      <option value="ایرانی">فیلم ایرانی</option>
+      <option value="خارجی">فیلم خارجی</option>
+      <option value="سریال">سریال</option>
+    </select>
+  </div>
 
-  <h2>کتابخانه فیلم‌های من</h2>
+  <div class="section-head">
+    <h2>کتابخانه من</h2>
+    <span class="count" id="movieCount">۰ فیلم</span>
+  </div>
   <div id="catalog" class="grid"><div class="empty">در حال بارگذاری…</div></div>
 
   <div class="panel">
-    <h2>پخش فیلم</h2>
+    <h2>▶ پخش فیلم</h2>
     <p id="now">یک فیلم انتخاب کن</p>
     <video id="player" controls playsinline preload="metadata"></video>
   </div>
 
   <div class="panel">
-    <h2>افزودن فیلم به کتابخانه</h2>
+    <h2>＋ افزودن فیلم به کتابخانه</h2>
     <input id="adminTitle" placeholder="نام فیلم">
     <select id="adminCat">
       <option>ایرانی</option>
@@ -67,7 +93,7 @@ video{width:100%;margin-top:10px;background:#000;border-radius:8px;max-height:65
     <p class="hint">فایل ویدئویی را از حافظه گوشی انتخاب کن. فایل در حافظه داخلی مرورگر برنامه ذخیره می‌شود و برای پخش دوباره به اینترنت نیاز ندارد.</p>
     <input id="videoFile" type="file" accept="video/*">
     <p id="fileName" class="hint">هنوز فایلی انتخاب نشده</p>
-    <label for="posterFile" class="hint">پوستر فیلم (اختیاری):</label>
+    <label for="posterFile" class="hint">انتخاب پوستر فیلم (اختیاری):</label>
     <input id="posterFile" type="file" accept="image/*">
     <p id="posterName" class="hint">هنوز پوستری انتخاب نشده</p>
     <button id="add">ذخیره فیلم</button>
@@ -130,6 +156,7 @@ function render(){
     (category==="همه" || movie.category===category) &&
     movie.title.toLocaleLowerCase("fa").includes(query)
   );
+  $("movieCount").textContent = `${list.length.toLocaleString("fa")} فیلم`;
   $("catalog").innerHTML = list.length ? list.map(movie=>{
     const posterUrl = movie.poster ? URL.createObjectURL(movie.poster) : null;
     if(posterUrl) posterUrls.push(posterUrl);
