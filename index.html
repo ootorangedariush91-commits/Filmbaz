@@ -118,6 +118,12 @@ footer{text-align:center;padding:25px 10px;color:#a9905c;font-size:10px}
 <option value="خارجی">فیلم خارجی</option>
 <option value="سریال">سریال</option>
 </select>
+<select id="sortOrder">
+<option value="default">چیدمان اصلی فیلم‌باز</option>
+<option value="newest">جدیدترین فیلم‌ها</option>
+<option value="rating">بالاترین امتیاز</option>
+<option value="title">نام فیلم: الف تا ی</option>
+</select>
 </div>
 
 <div id="homeSections">
@@ -144,7 +150,7 @@ footer{text-align:center;padding:25px 10px;color:#a9905c;font-size:10px}
 </div>
 
 <section class="section" id="searchSection" style="display:none">
-<div class="section-head"><h2>نتایج جست‌وجو</h2><span class="count" id="movieCount">۰ فیلم</span></div>
+<div class="section-head"><h2 id="catalogHeading">نتایج جست‌وجو</h2><span class="count" id="movieCount">۰ فیلم</span></div>
 <div id="catalog" class="grid"></div>
 </section>
 
@@ -269,6 +275,32 @@ const br=b.rating===""||b.rating===undefined?-1:Number(b.rating);
 return br-ar||(b.addedAt||0)-(a.addedAt||0);
 });
 }
+
+function sortCatalog(items){
+const order=$("sortOrder").value;
+const list=[...items];
+
+if(order==="newest"){
+return list.sort((a,b)=>(b.addedAt||0)-(a.addedAt||0));
+}
+
+if(order==="rating"){
+return list.sort((a,b)=>{
+const ar=a.rating===""||a.rating===undefined?-1:Number(a.rating);
+const br=b.rating===""||b.rating===undefined?-1:Number(b.rating);
+return br-ar||(b.addedAt||0)-(a.addedAt||0);
+});
+}
+
+if(order==="title"){
+return list.sort((a,b)=>
+String(a.title||"").localeCompare(String(b.title||""),"fa")
+);
+}
+
+return list;
+}
+
 function movieCard(movie){
 const url=movie.poster?URL.createObjectURL(movie.poster):null;
 if(url)posterUrls.push(url);
@@ -290,15 +322,23 @@ posterUrls.forEach(url=>URL.revokeObjectURL(url));
 posterUrls=[];
 const query=$("search").value.trim().toLocaleLowerCase("fa");
 const category=$("category").value;
-const searching=query!==""||category!=="همه";
+const order=$("sortOrder").value;
+const searching=query!==""||category!=="همه"||order!=="default";
 $("homeSections").style.display=searching?"none":"block";
 $("searchSection").style.display=searching?"block":"none";
+
 if(searching){
-const list=movies.filter(m=>(category==="همه"||m.category===category)&&m.title.toLocaleLowerCase("fa").includes(query));
-$("movieCount").textContent=list.length.toLocaleString("fa")+" فیلم";
-fillGrid("catalog",list,"فیلمی با این مشخصات پیدا نشد.");
+const list=movies.filter(m=>
+(category==="همه"||m.category===category)&&
+String(m.title||"").toLocaleLowerCase("fa").includes(query)
+);
+const sortedList=sortCatalog(list);
+$("movieCount").textContent=sortedList.length.toLocaleString("fa")+" فیلم";
+$("catalogHeading").textContent=query||category!=="همه"?"نتایج جست‌وجو":"همه فیلم‌ها";
+fillGrid("catalog",sortedList,"فیلمی با این مشخصات پیدا نشد.");
 return;
 }
+
 if(!movies.length){
 $("featured").innerHTML='<div class="empty">هنوز فیلمی اضافه نکرده‌ای.</div>';
 }else{
@@ -320,6 +360,7 @@ fillGrid("popular",sortedPopular(movies).filter(m=>m.rating!==""&&m.rating!==und
 fillGrid("iranian",sortedNewest(movies.filter(m=>m.category==="ایرانی")).slice(0,4),"هنوز فیلم ایرانی اضافه نشده است.");
 fillGrid("foreign",sortedNewest(movies.filter(m=>m.category==="خارجی"||m.category==="سریال")).slice(0,4),"هنوز فیلم خارجی یا سریالی اضافه نشده است.");
 }
+
 window.playMovie=async id=>{
 const movie=movies.find(m=>m.id===id);if(!movie)return;
 if(playerUrl)URL.revokeObjectURL(playerUrl);
@@ -329,6 +370,7 @@ $("now").textContent="در حال پخش: "+movie.title;
 $("player").load();
 $("player").play().catch(()=>$("now").textContent="برای شروع پخش، دکمه ▶ را بزن.");
 };
+
 window.openDetails=id=>{
 const movie=movies.find(m=>m.id===id);if(!movie)return;
 currentDetailsId=id;
@@ -346,6 +388,7 @@ $("detailsInfo").textContent="دسته‌بندی: "+movie.category+"\nسال ت
 $("detailsPlay").onclick=()=>{playMovie(movie.id);closeDetails()};
 $("detailsOverlay").style.display="flex";
 };
+
 function closeDetails(){
 $("detailsOverlay").style.display="none";
 if(detailsPosterUrl){URL.revokeObjectURL(detailsPosterUrl);detailsPosterUrl=null}
@@ -367,6 +410,7 @@ $("editForm").style.display="block";
 $("editToggle").style.display="none";
 $("detailsPlay").style.display="none";
 });
+
 $("cancelEdit").addEventListener("click",()=>{
 $("editForm").style.display="none";
 $("editToggle").style.display="block";
@@ -428,6 +472,7 @@ $("videoFile").addEventListener("change",()=>{
 selectedFile=$("videoFile").files[0]||null;
 $("fileName").textContent=selectedFile?"فایل انتخاب شد: "+selectedFile.name+" ("+formatSize(selectedFile.size)+")":"هنوز فایلی انتخاب نشده";
 });
+
 $("add").addEventListener("click",async()=>{
 const title=$("adminTitle").value.trim(),year=$("adminYear").value.trim(),ratingValue=$("adminRating").value.trim();
 if(!title){alert("نام فیلم را وارد کن");return}
@@ -450,8 +495,11 @@ await loadMovies();$("status").textContent="فیلم با موفقیت ذخیر�
 }catch(error){$("status").textContent="ذخیره انجام نشد: "+error.message}
 finally{$("add").disabled=false}
 });
+
 $("search").addEventListener("input",render);
 $("category").addEventListener("change",render);
+$("sortOrder").addEventListener("change",render);
+
 (async()=>{
 try{
 db=await openDatabase();
