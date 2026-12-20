@@ -1,417 +1,805 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101010">
-<title>فیلم‌باز</title>
+<meta name="theme-color" content="#080808">
+<title>فیلم‌باز | سینمای اختصاصی</title>
+
 <style>
 *{box-sizing:border-box}
-:root{--gold:#e5bd59;--gold2:#b88a2c;--bg:#0d0d0f;--panel:#19191c;--line:#333238;--muted:#aaa}
-body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Tahoma,Arial,sans-serif}
-header{padding:26px 18px 22px;background:radial-gradient(ellipse at 85% 0%,#493817 0%,transparent 48%),linear-gradient(120deg,#111114,#211b10);border-bottom:1px solid #604a20}
-.head-inner,main{max-width:960px;margin:auto}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-mark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#f1d27c,#9b7021);color:#17120a;font-size:25px;box-shadow:0 5px 20px #0008}
-h1{color:var(--gold);margin:0;font-size:28px;letter-spacing:-1px}
-header p{color:#c9c2b4;margin:8px 0 0;font-size:13px}
-.header-note{margin-top:20px;padding:13px 15px;border:1px solid #5a4828;border-radius:13px;background:#15130fbb;color:#e8d9b7;font-size:13px;line-height:1.9}
-main{padding:17px}
-.toolbar{display:grid;grid-template-columns:1fr;gap:9px;margin:2px 0 20px}
-input,select{padding:13px 14px;background:#1b1b1f;color:white;border:1px solid #414047;border-radius:11px;width:100%;margin:0;font:inherit;outline:none}
-input:focus,select:focus{border-color:var(--gold2)}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 13px}
-h2{color:var(--gold);font-size:18px;margin:0}
-.count{font-size:11px;color:#cdb778;background:#292316;border:1px solid #4a3b1e;padding:5px 9px;border-radius:30px;white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.movie,.panel{background:linear-gradient(160deg,#202024,#171719);padding:11px;border:1px solid var(--line);border-radius:14px;min-width:0}
-.movie{box-shadow:0 5px 16px #0003}
-.poster{height:174px;background:linear-gradient(135deg,#302719,#171717);display:grid;place-items:center;font-size:34px;color:var(--gold);border-radius:9px;margin-bottom:11px;overflow:hidden}
-.poster img{width:100%;height:100%;object-fit:cover;display:block}
-.movie b{display:block;overflow-wrap:anywhere;font-size:14px;line-height:1.7}
-.movie p{color:var(--muted);font-size:11px;margin:5px 0 9px}
-button{padding:11px 13px;background:linear-gradient(135deg,#efd17b,#bd9138);color:#17120a;border:0;border-radius:9px;font-weight:bold;margin:4px 0;font:inherit;cursor:pointer}
-button.secondary{background:#303035;color:#eee;border:1px solid #49484e}
-button.danger{background:#642626;color:#fff}
-.movie button{width:100%;font-size:12px}
-.panel{margin-top:20px;padding:15px}
-.panel h2{margin-bottom:12px}
-video{width:100%;margin-top:10px;background:#000;border-radius:10px;max-height:65vh}
-#now{color:#ddd;font-size:13px}
-.hint{color:#aaa;font-size:12px;line-height:1.9}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row>*{flex:1}
-#status{color:var(--gold);min-height:22px;font-size:13px}
-.empty{color:#aaa;padding:25px 8px;text-align:center;grid-column:1/-1;background:#171719;border:1px dashed #3c3a3e;border-radius:12px}
-label{display:block;margin-top:8px}
-#add{width:100%;margin-top:10px}
-@media(min-width:600px){.toolbar{grid-template-columns:1.5fr 1fr}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:220px}}
-@media(min-width:850px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-/* Premium cinema styling */
-:root{--gold:#e9c56b;--gold2:#9f7425;--bg:#080808;--panel:#151515;--line:#4b3b20;--muted:#aaa}
-body{background:radial-gradient(ellipse at 50% -20%,#29200e 0%,#0b0b0c 43%,#080808 100%);letter-spacing:.05px}
-header{padding:25px 18px 0;background:linear-gradient(115deg,#080808 0%,#15120b 58%,#090909 100%);border-bottom:1px solid #765a27;position:relative;overflow:hidden}
-header:after{content:"";position:absolute;left:-90px;top:-170px;width:360px;height:360px;border-radius:50%;border:1px solid #9b772b22;box-shadow:0 0 0 24px #9b772b0a,0 0 0 50px #9b772b08;pointer-events:none}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
-.brand-mark{width:51px;height:51px;border-radius:16px;background:linear-gradient(145deg,#fff0ad,#d8ad4d 52%,#78551b);box-shadow:0 0 22px #c79a3b33, inset 0 1px #fff9}
-h1{font-size:29px;text-shadow:0 2px 16px #d5a94333}
-header p{letter-spacing:.3px}
-.premium-tag{font-size:8px;letter-spacing:2px;color:#d8b65d;border:1px solid #745a2c;padding:7px 9px;border-radius:30px;white-space:nowrap}
-.hero{min-height:210px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1;padding:19px 0 18px}
-.hero-copy{max-width:58%;position:relative;z-index:2}
-.eyebrow{display:block;color:#b9954b;font-size:9px;letter-spacing:2px;margin-bottom:7px}
-.hero-copy h2{font-size:25px;line-height:1.55;color:#f5e7c5;margin:0 0 7px}
-.hero-copy h2 em{font-style:normal;color:#e6bd5b}
-.hero-copy p{font-size:11px;line-height:2;color:#c0b8a7;margin:0 0 10px}
-.hero-link{display:inline-flex;align-items:center;gap:13px;color:#17120a;background:linear-gradient(110deg,#f4d982,#b9872c);padding:9px 13px;border-radius:7px;text-decoration:none;font-size:11px;font-weight:bold;box-shadow:0 5px 20px #0008}
-.hero-link span{font-size:16px}
-.hero-art{height:185px;width:40%;max-width:210px;position:relative;display:flex;align-items:center;justify-content:center}
-.poster-back{position:absolute;width:105px;height:150px;transform:rotate(12deg) translate(20px,2px);border:1px solid #b68a39;border-radius:7px;background:linear-gradient(150deg,#4b3716,#121212 65%);box-shadow:0 8px 24px #000b}
-.poster-front{position:relative;width:112px;height:160px;transform:rotate(-7deg);border:1px solid #d3aa54;border-radius:7px;background:linear-gradient(155deg,#1c1a14,#090909 55%,#443216);box-shadow:0 12px 32px #000d,inset 0 0 0 4px #d4ad4a18;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#edcd79}
-.poster-front:before{content:"";position:absolute;inset:8px;border:1px solid #b68a394d;border-radius:3px}
-.poster-front span{font-size:11px;letter-spacing:5px}
-.poster-front b{font-family:Georgia,serif;font-size:35px;letter-spacing:2px;text-shadow:0 2px 16px #e5bd5955}
-.poster-front i{font-style:normal;font-size:6px;letter-spacing:2px;margin-top:7px;color:#c7a75e}
-.hero-glow{position:absolute;width:150px;height:150px;background:#c38d2a22;filter:blur(45px);border-radius:50%;z-index:-1}
-main{padding-top:21px}
-.library-intro{display:flex;align-items:end;gap:15px;margin:0 0 15px}
-.library-intro h2{font-size:20px;margin:0;color:#f1dfb7}
-.gold-line{height:1px;flex:1;margin-bottom:7px;background:linear-gradient(90deg,transparent,#92702f)}
-.toolbar{margin-bottom:20px}
-input,select{background:#121212;border:1px solid #51442b;border-radius:9px}
-input::placeholder{color:#827d72}
-input:focus,select:focus{border-color:#d2a94e;box-shadow:0 0 0 2px #d2a94e18}
-.section-head{margin:0 0 13px}
-.section-head h2{color:#f0dfb8;font-size:16px;margin:0}
-.count{background:#211a0c;border-color:#715728;color:#e6c36e}
-.grid{gap:13px}
-.movie,.panel{background:linear-gradient(155deg,#1b1a17,#101010 72%);border:1px solid #514123;border-radius:12px;box-shadow:0 7px 22px #0007}
-.movie{padding:9px;transition:transform .18s ease,border-color .18s ease}
-.movie:active{transform:scale(.985)}
-.poster{height:185px;border:1px solid #8e6b2e;border-radius:7px;background:radial-gradient(circle at 50% 30%,#49371a,#17130c 70%);box-shadow:inset 0 0 18px #0009,0 4px 12px #0008}
-.poster img{transition:transform .25s ease}
-.movie b{color:#f2e5c8;font-size:13px}
-.movie p{color:#b8ad96}
-button{background:linear-gradient(110deg,#f3d77f,#d0a344 60%,#a87826);border:1px solid #f5dc91;box-shadow:0 3px 12px #0007}
-button.secondary{background:#24221d;border-color:#554629}
-button.danger{background:linear-gradient(110deg,#6b2923,#421a18);border:1px solid #8c4033}
-.panel{padding:16px}
-.panel h2{color:#e8c56b}
-video{border:1px solid #4b3b20}
-.empty{background:#121212;border:1px dashed #69532b;color:#c4b99f}
-#status{color:#e8c56b}
-@media(min-width:600px){
- .hero{min-height:250px;padding:25px 0}
- .hero-copy h2{font-size:32px}
- .hero-art{height:220px}
- .poster-front{width:135px;height:190px}
- .poster-back{width:125px;height:178px}
- .poster{height:225px}
+:root{
+--gold:#ffdf83;
+--gold2:#bd8627;
+--bg:#080808;
+--panel:#17140e;
+--line:#80602a;
+--muted:#c0b49b;
 }
-@media(max-width:370px){.premium-tag{font-size:7px;letter-spacing:1px}.hero-copy h2{font-size:21px}.hero-art{width:37%}}
 
+body{
+margin:0;
+background:radial-gradient(ellipse at 50% -10%,#30220b,#0b0b0b 55%,#050505);
+color:#fff;
+font-family:Tahoma,Arial,sans-serif;
+}
 
-/* Richer metallic gold finish */
-:root{--gold:#ffd978;--gold2:#bd8627}
 header{
- background:
- radial-gradient(ellipse at 78% 15%,#8d641d55 0%,transparent 42%),
- linear-gradient(112deg,#070707 0%,#201807 48%,#090909 100%);
- border-bottom:2px solid #bd913d;
- box-shadow:0 8px 32px #000b,0 1px 14px #c2912b22
+padding:24px 17px 0;
+background:linear-gradient(120deg,#080808,#241a08,#080808);
+border-bottom:2px solid #bd913d;
+box-shadow:0 8px 30px #000;
 }
-h1{
- color:#ffe49a;
- background:linear-gradient(180deg,#fff5c9 0%,#f6d77f 38%,#c18a2c 72%,#ffe7a0 100%);
- -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
- filter:drop-shadow(0 2px 8px #d39a3555)
-}
-.brand-mark{
- background:linear-gradient(140deg,#fff8cf 0%,#f5d77b 24%,#c58d2c 58%,#fff0ae 78%,#986719 100%);
- box-shadow:0 0 0 1px #f4d77b,0 0 24px #d8a63e66,inset 0 1px 2px #fff
-}
-.premium-tag{color:#ffe29a;border-color:#c2943d;background:linear-gradient(90deg,#5a411733,#d1a34a22);box-shadow:0 0 13px #d1a34a22}
-.eyebrow{color:#e4bd62}
-.hero-copy h2 em{color:#ffdf83;text-shadow:0 0 18px #dba93e44}
-.hero-link{
- background:linear-gradient(115deg,#fff0b0 0%,#f2d273 22%,#c18a2d 55%,#f8dc8b 78%,#a87320 100%);
- border:1px solid #ffe7a0;box-shadow:0 4px 18px #bd882d44,inset 0 1px #fff9
-}
-.poster-back{border:1px solid #d5a748;box-shadow:0 8px 26px #000c,0 0 15px #b7832b22}
-.poster-front{
- border:1px solid #f0cf75;
- background:linear-gradient(155deg,#3d2c0e,#17130a 48%,#090909 78%,#5a4018);
- box-shadow:0 12px 32px #000d,0 0 22px #d6a33b33,inset 0 0 0 4px #e4bd5b30
-}
-.poster-front:before{border:1px solid #e6c36d88}
-.poster-front span,.poster-front b,.poster-front i{color:#ffe49a}
-.library-intro h2,.section-head h2{color:#f8e6bd}
-.gold-line{height:2px;background:linear-gradient(90deg,transparent,#c99b43,#ffe49a)}
-.count{color:#ffe5a0;background:linear-gradient(120deg,#33250c,#17120a);border-color:#b78a38;box-shadow:inset 0 0 10px #d9a33b18}
-input,select{border-color:#80612c;box-shadow:inset 0 0 0 1px #c69a4320}
-input:focus,select:focus{border-color:#f1cd70;box-shadow:0 0 0 2px #e6bd5930,0 0 13px #d9a33b22}
-.movie,.panel{
- border:1px solid #8c692c;
- background:linear-gradient(150deg,#242016 0%,#14120e 38%,#0d0d0d 100%);
- box-shadow:0 7px 24px #0009,0 0 0 1px #d1a34a16,inset 0 1px #f6d77b18
-}
-.movie{position:relative}
-.movie:before{
- content:"";position:absolute;inset:3px;border:1px solid #c69a4338;border-radius:9px;pointer-events:none
-}
-.poster{
- border:2px solid #bd913e;
- box-shadow:inset 0 0 20px #000b,0 0 0 1px #f2d47b44,0 4px 16px #000a
-}
-.movie b{color:#ffe9b9}
-.movie p{color:#d0bd91}
-button{
- color:#1b1305;
- background:linear-gradient(115deg,#fff2b7 0%,#f2d477 18%,#d5a13c 47%,#f9df91 68%,#a87420 100%);
- border:1px solid #ffe9a2;
- box-shadow:0 3px 13px #0008,0 0 10px #c18a2b22,inset 0 1px 1px #fff
-}
-button.secondary{background:linear-gradient(120deg,#41351d,#211b10);color:#f5dfaa;border:1px solid #9c7938}
-button.danger{background:linear-gradient(110deg,#792e22,#451b15);border:1px solid #bd6845;color:#fff0dd}
-.panel h2{color:#ffdc82;text-shadow:0 0 12px #d4a33b25}
-video{border:1px solid #9a742e;box-shadow:0 0 16px #bd8c3022}
-#status{color:#ffdf83}
-.empty{border:1px dashed #9a742e;background:linear-gradient(140deg,#1c180f,#101010);color:#e2d0a8}
-#add{background:linear-gradient(110deg,#fff3bc,#f2d276 24%,#c48c2c 60%,#f8df91 82%,#a77422);font-weight:bold}
 
+.head-inner,main{max-width:960px;margin:auto}
+
+.topline{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+}
+
+.brand{display:flex;align-items:center;gap:12px}
+
+.brand-mark{
+width:52px;height:52px;
+border-radius:16px;
+display:grid;place-items:center;
+background:linear-gradient(140deg,#fff8cf,#f5d77b,#bd8627);
+color:#17120a;
+font-size:26px;
+box-shadow:0 0 23px #d8a63e66;
+}
+
+h1{
+margin:0;
+font-size:29px;
+background:linear-gradient(#fff5c9,#f6d77f,#bd8627);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+header p{font-size:12px;color:#d4c49e;margin:7px 0 0}
+
+.premium-tag{
+font-size:8px;
+letter-spacing:1px;
+color:#ffe29a;
+border:1px solid #bd913d;
+padding:8px;
+border-radius:30px;
+}
+
+.hero{
+min-height:210px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+padding:18px 0;
+}
+
+.hero-copy{max-width:60%}
+.eyebrow{display:block;color:#d6ad53;font-size:10px;letter-spacing:2px;margin-bottom:8px}
+
+.hero-copy h2{
+font-size:24px;
+line-height:1.6;
+color:#f5e7c5;
+margin:0 0 7px;
+}
+
+.hero-copy h2 em{font-style:normal;color:#ffdf83}
+.hero-copy p{font-size:11px;line-height:2;color:#c0b8a7}
+
+.hero-link{
+display:inline-block;
+background:linear-gradient(110deg,#fff0b0,#d5a13c,#f8dc8b);
+color:#17120a;
+padding:10px 14px;
+border-radius:8px;
+text-decoration:none;
+font-size:11px;
+font-weight:bold;
+}
+
+.hero-art{
+width:40%;
+height:180px;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.poster-back{
+position:absolute;
+width:105px;height:150px;
+transform:rotate(12deg) translate(20px,2px);
+border:1px solid #d5a748;
+border-radius:7px;
+background:linear-gradient(150deg,#4b3716,#121212);
+}
+
+.poster-front{
+position:relative;
+width:112px;height:160px;
+transform:rotate(-7deg);
+border:1px solid #f0cf75;
+border-radius:7px;
+background:linear-gradient(155deg,#3d2c0e,#17130a,#090909);
+box-shadow:0 12px 32px #000d,0 0 22px #d6a33b33;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+color:#ffe49a;
+}
+
+.poster-front span{font-size:11px;letter-spacing:5px}
+.poster-front b{font-family:Georgia,serif;font-size:35px}
+.poster-front i{font-style:normal;font-size:7px;margin-top:8px}
+
+main{padding:20px 16px}
+
+.library-intro{
+display:flex;
+align-items:end;
+gap:15px;
+margin-bottom:17px;
+}
+
+.library-intro h2{font-size:19px;color:#ffe4a0;margin:0}
+.gold-line{height:2px;flex:1;background:linear-gradient(90deg,transparent,#c99b43,#ffe49a)}
+
+.toolbar{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:20px}
+
+input,select{
+width:100%;
+padding:13px;
+background:#121212;
+color:white;
+border:1px solid #80612c;
+border-radius:10px;
+font:inherit;
+outline:none;
+}
+
+input:focus,select:focus{
+border-color:#ffe08a;
+box-shadow:0 0 0 2px #e6bd5930;
+}
+
+.section-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:13px;
+}
+
+.section-head h2{font-size:16px;color:#f8e6bd;margin:0}
+
+.count{
+color:#ffe5a0;
+background:#211a0c;
+border:1px solid #b78a38;
+padding:6px 10px;
+border-radius:30px;
+font-size:11px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+
+.movie,.panel{
+background:linear-gradient(150deg,#242016,#14120e,#0d0d0d);
+border:1px solid #8c692c;
+border-radius:13px;
+box-shadow:0 7px 24px #0009;
+}
+
+.movie{padding:9px;min-width:0}
+
+.poster{
+height:175px;
+display:grid;
+place-items:center;
+background:#17130c;
+border:2px solid #bd913e;
+border-radius:8px;
+margin-bottom:10px;
+overflow:hidden;
+font-size:35px;
+color:#e9c56b;
+}
+
+.poster img{width:100%;height:100%;object-fit:cover}
+
+.movie b{
+display:block;
+font-size:13px;
+line-height:1.8;
+color:#ffe9b9;
+overflow-wrap:anywhere;
+}
+
+.movie p{font-size:11px;color:#d0bd91}
+
+button{
+width:100%;
+padding:11px;
+margin:4px 0;
+border-radius:9px;
+border:1px solid #ffe9a2;
+background:linear-gradient(115deg,#fff2b7,#d5a13c,#f9df91);
+color:#1b1305;
+font:inherit;
+font-weight:bold;
+cursor:pointer;
+}
+
+button.secondary{
+background:#29241a;
+color:#f5dfaa;
+border:1px solid #9c7938;
+}
+
+button.danger{
+background:linear-gradient(110deg,#792e22,#451b15);
+border:1px solid #bd6845;
+color:#fff;
+}
+
+.movie button{font-size:12px}
+
+.panel{padding:16px;margin-top:20px}
+.panel h2{font-size:17px;color:#ffdc82;margin:0 0 12px}
+
+video{
+width:100%;
+max-height:65vh;
+margin-top:10px;
+background:#000;
+border:1px solid #9a742e;
+border-radius:10px;
+}
+
+#now{font-size:13px;color:#ddd}
+.hint{font-size:12px;color:#c0b49b;line-height:2}
+label{display:block;margin:10px 0 5px}
+#add{margin-top:12px}
+#status{color:#ffdf83;font-size:13px;min-height:24px}
+.empty{
+grid-column:1/-1;
+padding:25px 10px;
+text-align:center;
+color:#e2d0a8;
+background:#17130c;
+border:1px dashed #9a742e;
+border-radius:12px;
+}
+
+/* پنجره جزئیات فیلم */
+
+.details-overlay{
+display:none;
+position:fixed;
+inset:0;
+z-index:9999;
+background:#000e;
+padding:18px;
+align-items:center;
+justify-content:center;
+}
+
+.details-box{
+width:100%;
+max-width:430px;
+max-height:90vh;
+overflow:auto;
+background:linear-gradient(145deg,#30230e,#101010);
+border:1px solid #d2a94e;
+border-radius:17px;
+padding:17px;
+box-shadow:0 0 35px #bd913e44;
+}
+
+.details-poster{
+width:100%;
+height:240px;
+object-fit:contain;
+background:#080808;
+border:1px solid #bd913e;
+border-radius:10px;
+}
+
+.details-box h2{
+margin:15px 0;
+color:#ffe49a;
+}
+
+.details-info{
+color:#d5c49e;
+font-size:13px;
+line-height:2.2;
+}
+
+@media(min-width:600px){
+.toolbar{grid-template-columns:1.5fr 1fr}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.poster{height:220px}
+.hero-copy h2{font-size:32px}
+}
+
+@media(min-width:850px){
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+@media(max-width:370px){
+.premium-tag{font-size:7px}
+.hero-copy h2{font-size:20px}
+.hero-art{width:37%}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="head-inner">
-    <div class="topline">
-      <div class="brand">
-        <div class="brand-mark">▶</div>
-        <div><h1>فیلم‌باز</h1><p>دنیای فیلم‌ها، در یک قاب</p></div>
-      </div>
-      <span class="premium-tag">YOUR PRIVATE CINEMA</span>
-    </div>
-    <div class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow">سینمای خانگی تو</span>
-        <h2>هر فیلم،<br><em>یک تجربه تازه</em></h2>
-        <p>مجموعه شخصی‌ات را بساز، پوسترها را بچین و هر زمان خواستی تماشا کن.</p>
-        <a href="#addMovie" class="hero-link">ساخت کتابخانه من <span>←</span></a>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="poster-back"></div><div class="poster-front"><span>FILM</span><b>BAZ</b><i>PRIVATE CINEMA</i></div>
-        <div class="hero-glow"></div>
-      </div>
-    </div>
-  </div>
+<div class="head-inner">
+
+<div class="topline">
+<div class="brand">
+<div class="brand-mark">▶</div>
+<div>
+<h1>فیلم‌باز</h1>
+<p>دنیای فیلم‌ها، در یک قاب</p>
+</div>
+</div>
+<span class="premium-tag">YOUR PRIVATE CINEMA</span>
+</div>
+
+<div class="hero">
+<div class="hero-copy">
+<span class="eyebrow">سینمای خانگی تو</span>
+<h2>هر فیلم،<br><em>یک تجربه تازه</em></h2>
+<p>مجموعه شخصی‌ات را بساز، پوسترها را بچین و هر زمان خواستی تماشا کن.</p>
+<a href="#addMovie" class="hero-link">ساخت کتابخانه من ←</a>
+</div>
+
+<div class="hero-art">
+<div class="poster-back"></div>
+<div class="poster-front">
+<span>FILM</span>
+<b>BAZ</b>
+<i>PRIVATE CINEMA</i>
+</div>
+</div>
+</div>
+
+</div>
 </header>
+
 <main>
-  <div class="library-intro">
-    <div><span class="eyebrow">COLLECTION</span><h2>کتابخانه فیلم‌های من</h2></div>
-    <span class="gold-line"></span>
-  </div>
-  <div class="toolbar">
-    <input id="search" placeholder="🔎 جست‌وجوی نام فیلم..." autocomplete="off">
-    <select id="category">
-      <option value="همه">همه دسته‌ها</option>
-      <option value="ایرانی">فیلم ایرانی</option>
-      <option value="خارجی">فیلم خارجی</option>
-      <option value="سریال">سریال</option>
-    </select>
-  </div>
 
-  <div class="section-head">
-    <div><span class="eyebrow">MY WATCHLIST</span><h2>همه فیلم‌ها</h2></div>
-    <span class="count" id="movieCount">۰ فیلم</span>
-  </div>
-  <div id="catalog" class="grid"><div class="empty">در حال بارگذاری…</div></div>
+<div class="library-intro">
+<div>
+<span class="eyebrow">COLLECTION</span>
+<h2>کتابخانه فیلم‌های من</h2>
+</div>
+<span class="gold-line"></span>
+</div>
 
-  <div class="panel">
-    <h2>▶ پخش فیلم</h2>
-    <p id="now">یک فیلم انتخاب کن</p>
-    <video id="player" controls playsinline preload="metadata"></video>
-  </div>
+<div class="toolbar">
+<input id="search" placeholder="🔎 جست‌وجوی نام فیلم..." autocomplete="off">
 
-  <div class="panel" id="addMovie">
-    <span class="eyebrow">ADD TO COLLECTION</span>
-    <h2>＋ افزودن فیلم به کتابخانه</h2>
-    <input id="adminTitle" placeholder="نام فیلم">
-    <select id="adminCat">
-      <option>ایرانی</option>
-      <option>خارجی</option>
-      <option>سریال</option>
-    </select>
-    <p class="hint">فایل ویدئویی را از حافظه گوشی انتخاب کن. فایل در حافظه داخلی مرورگر برنامه ذخیره می‌شود و برای پخش دوباره به اینترنت نیاز ندارد.</p>
-    <input id="videoFile" type="file" accept="video/*">
-    <p id="fileName" class="hint">هنوز فایلی انتخاب نشده</p>
-    <label for="posterFile" class="hint">انتخاب پوستر فیلم (اختیاری):</label>
-    <input id="posterFile" type="file" accept="image/*">
-    <p id="posterName" class="hint">هنوز پوستری انتخاب نشده</p>
-    <button id="add">ذخیره فیلم</button>
-    <p id="status" role="status"></p>
-    <p class="hint">نکته: فضای خالی گوشی و محدودیت مرورگر مهم است. حذف داده‌های مرورگر یا پاک‌کردن اطلاعات برنامه می‌تواند کتابخانه محلی را پاک کند. از فایل‌های اصلی فیلم‌ها نسخه پشتیبان نگه دار.</p>
-  </div>
+<select id="category">
+<option value="همه">همه دسته‌ها</option>
+<option value="ایرانی">فیلم ایرانی</option>
+<option value="خارجی">فیلم خارجی</option>
+<option value="سریال">سریال</option>
+</select>
+</div>
+
+<div class="section-head">
+<div>
+<span class="eyebrow">MY WATCHLIST</span>
+<h2>همه فیلم‌ها</h2>
+</div>
+<span class="count" id="movieCount">۰ فیلم</span>
+</div>
+
+<div id="catalog" class="grid">
+<div class="empty">در حال بارگذاری…</div>
+</div>
+
+<!-- پنجره جزئیات -->
+
+<div class="details-overlay" id="detailsOverlay">
+<div class="details-box">
+
+<img id="detailsPoster" class="details-poster" alt="پوستر فیلم">
+
+<h2 id="detailsTitle">نام فیلم</h2>
+<div id="detailsInfo" class="details-info"></div>
+
+<button id="detailsPlay">▶ پخش فیلم</button>
+<button class="secondary" id="detailsClose">بستن</button>
+
+</div>
+</div>
+
+<!-- پخش کننده -->
+
+<div class="panel">
+<h2>▶ پخش فیلم</h2>
+<p id="now">یک فیلم انتخاب کن</p>
+<video id="player" controls playsinline preload="metadata"></video>
+</div>
+
+<!-- افزودن فیلم -->
+
+<div class="panel" id="addMovie">
+<span class="eyebrow">ADD TO COLLECTION</span>
+<h2>＋ افزودن فیلم به کتابخانه</h2>
+
+<input id="adminTitle" placeholder="نام فیلم">
+
+<select id="adminCat">
+<option>ایرانی</option>
+<option>خارجی</option>
+<option>سریال</option>
+</select>
+
+<p class="hint">
+فایل ویدئویی را از حافظه گوشی انتخاب کن.
+فیلم در حافظه داخلی مرورگر برنامه ذخیره می‌شود.
+</p>
+
+<input id="videoFile" type="file" accept="video/*">
+<p id="fileName" class="hint">هنوز فایلی انتخاب نشده</p>
+
+<label for="posterFile" class="hint">انتخاب پوستر فیلم (اختیاری):</label>
+<input id="posterFile" type="file" accept="image/*">
+<p id="posterName" class="hint">هنوز پوستری انتخاب نشده</p>
+
+<button id="add">ذخیره فیلم</button>
+<p id="status" role="status"></p>
+
+<p class="hint">
+فضای خالی گوشی و محدودیت مرورگر مهم است.
+حذف داده‌های مرورگر ممکن است کتابخانه محلی را پاک کند.
+از فایل‌های اصلی فیلم‌ها نسخه پشتیبان نگه دار.
+</p>
+
+</div>
 </main>
+
 <script>
 "use strict";
+
 const DB_NAME = "filmbaz-library";
 const DB_VERSION = 1;
 const STORE = "movies";
+
 const $ = id => document.getElementById(id);
+
 let db;
 let selectedFile = null;
 let selectedPoster = null;
 let posterUrls = [];
 let playerUrl = null;
+let detailsPosterUrl = null;
 let movies = [];
 
 function openDatabase(){
-  return new Promise((resolve,reject)=>{
-    const request = indexedDB.open(DB_NAME, DB_VERSION);
-    request.onupgradeneeded = () => {
-      const database = request.result;
-      if(!database.objectStoreNames.contains(STORE)){
-        const store = database.createObjectStore(STORE,{keyPath:"id",autoIncrement:true});
-        store.createIndex("title","title",{unique:false});
-      }
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
+return new Promise((resolve,reject)=>{
+const request = indexedDB.open(DB_NAME,DB_VERSION);
+
+request.onupgradeneeded = () => {
+const database = request.result;
+
+if(!database.objectStoreNames.contains(STORE)){
+const store = database.createObjectStore(STORE,{
+keyPath:"id",
+autoIncrement:true
+});
+store.createIndex("title","title",{unique:false});
 }
-function transaction(mode, action){
-  return new Promise((resolve,reject)=>{
-    const tx = db.transaction(STORE,mode);
-    const store = tx.objectStore(STORE);
-    let request;
-    try{ request = action(store); }catch(error){ reject(error); return; }
-    tx.oncomplete = () => resolve(request ? request.result : undefined);
-    tx.onerror = tx.onabort = () => reject(tx.error || new Error("خطا در ذخیره‌سازی"));
-  });
+};
+
+request.onsuccess = () => resolve(request.result);
+request.onerror = () => reject(request.error);
+});
 }
+
+function transaction(mode,action){
+return new Promise((resolve,reject)=>{
+const tx = db.transaction(STORE,mode);
+const store = tx.objectStore(STORE);
+let request;
+
+try{
+request = action(store);
+}catch(error){
+reject(error);
+return;
+}
+
+tx.oncomplete = () => resolve(request ? request.result : undefined);
+tx.onerror = tx.onabort = () => reject(tx.error || new Error("خطا در ذخیره‌سازی"));
+});
+}
+
 async function loadMovies(){
-  movies = await transaction("readonly",store=>store.getAll());
-  render();
+movies = await transaction("readonly",store=>store.getAll());
+render();
 }
+
 function safe(value){
-  return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[char]));
+return String(value).replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[char]));
 }
-function render(){
-  posterUrls.forEach(url=>URL.revokeObjectURL(url));
-  posterUrls=[];
-  const query = $("search").value.trim().toLocaleLowerCase("fa");
-  const category = $("category").value;
-  const list = movies.filter(movie =>
-    (category==="همه" || movie.category===category) &&
-    movie.title.toLocaleLowerCase("fa").includes(query)
-  );
-  $("movieCount").textContent = `${list.length.toLocaleString("fa")} فیلم`;
-  $("catalog").innerHTML = list.length ? list.map(movie=>{
-    const posterUrl = movie.poster ? URL.createObjectURL(movie.poster) : null;
-    if(posterUrl) posterUrls.push(posterUrl);
-    return `
-    <article class="movie">
-      <div class="poster">${posterUrl ? `<img src="${posterUrl}" alt="پوستر ${safe(movie.title)}">` : "▶"}</div>
-      <b>${safe(movie.title)}</b>
-      <p>${safe(movie.category)} · ${formatSize(movie.size)}</p>
-      <button onclick="playMovie(${movie.id})">تماشا</button>
-      <button class="danger" onclick="deleteMovie(${movie.id})">حذف فیلم</button>
-    </article>
-  `;
-  }).join("") : '<div class="empty">هنوز فیلمی در این دسته نیست.</div>';
-}
+
 function formatSize(bytes){
-  if(!bytes) return "حجم نامشخص";
-  return bytes >= 1073741824 ? (bytes/1073741824).toFixed(1)+" گیگابایت" : (bytes/1048576).toFixed(0)+" مگابایت";
+if(!bytes) return "حجم نامشخص";
+
+return bytes >= 1073741824
+? (bytes/1073741824).toFixed(1)+" گیگابایت"
+: (bytes/1048576).toFixed(0)+" مگابایت";
 }
-window.playMovie = async id => {
-  const movie = movies.find(item=>item.id===id);
-  if(!movie) return;
-  if(playerUrl) URL.revokeObjectURL(playerUrl);
-  playerUrl = URL.createObjectURL(movie.file);
-  $("player").src = playerUrl;
-  $("now").textContent = movie.title;
-  $("player").load();
-  $("player").play().catch(()=>{});
+
+function render(){
+
+posterUrls.forEach(url=>URL.revokeObjectURL(url));
+posterUrls=[];
+
+const query=$("search").value.trim().toLocaleLowerCase("fa");
+const category=$("category").value;
+
+const list=movies.filter(movie=>
+(category==="همه" || movie.category===category) &&
+movie.title.toLocaleLowerCase("fa").includes(query)
+);
+
+$("movieCount").textContent=list.length.toLocaleString("fa")+" فیلم";
+
+$("catalog").innerHTML=list.length ? list.map(movie=>{
+
+const posterUrl=movie.poster ? URL.createObjectURL(movie.poster) : null;
+
+if(posterUrl) posterUrls.push(posterUrl);
+
+return `
+<article class="movie">
+<div class="poster">
+${posterUrl
+? `<img src="${posterUrl}" alt="پوستر ${safe(movie.title)}">`
+: "▶"}
+</div>
+
+<b>${safe(movie.title)}</b>
+<p>${safe(movie.category)} · ${formatSize(movie.size)}</p>
+
+<button onclick="openDetails(${movie.id})">جزئیات فیلم</button>
+<button class="secondary" onclick="playMovie(${movie.id})">تماشا</button>
+<button class="danger" onclick="deleteMovie(${movie.id})">حذف فیلم</button>
+</article>
+`;
+
+}).join("") : '<div class="empty">هنوز فیلمی در این دسته نیست.</div>';
+}
+
+window.playMovie=async id=>{
+
+const movie=movies.find(item=>item.id===id);
+if(!movie) return;
+
+if(playerUrl) URL.revokeObjectURL(playerUrl);
+
+playerUrl=URL.createObjectURL(movie.file);
+
+$("player").src=playerUrl;
+$("now").textContent="در حال پخش: "+movie.title;
+$("player").load();
+
+$("player").play().catch(()=>{
+$("now").textContent="برای شروع پخش، دکمه ▶ را بزن.";
+});
 };
-window.deleteMovie = async id => {
-  const movie = movies.find(item=>item.id===id);
-  if(!movie || !confirm(`فیلم «${movie.title}» حذف شود؟`)) return;
-  try{
-    await transaction("readwrite",store=>store.delete(id));
-    if($("now").textContent===movie.title){
-      $("player").pause();
-      $("player").removeAttribute("src");
-      $("player").load();
-      $("now").textContent="یک فیلم انتخاب کن";
-      if(playerUrl) URL.revokeObjectURL(playerUrl);
-      playerUrl=null;
-    }
-    await loadMovies();
-    $("status").textContent="فیلم حذف شد.";
-  }catch(error){ $("status").textContent="حذف انجام نشد: "+error.message; }
+
+window.openDetails=id=>{
+
+const movie=movies.find(item=>item.id===id);
+if(!movie) return;
+
+if(detailsPosterUrl){
+URL.revokeObjectURL(detailsPosterUrl);
+detailsPosterUrl=null;
+}
+
+const poster=$("detailsPoster");
+
+if(movie.poster){
+detailsPosterUrl=URL.createObjectURL(movie.poster);
+poster.src=detailsPosterUrl;
+poster.style.display="block";
+}else{
+poster.removeAttribute("src");
+poster.style.display="none";
+}
+
+$("detailsTitle").textContent=movie.title;
+
+$("detailsInfo").textContent=
+"دسته‌بندی: "+movie.category+
+" | حجم فیلم: "+formatSize(movie.size);
+
+$("detailsPlay").onclick=()=>{
+playMovie(movie.id);
+closeDetails();
 };
+
+$("detailsOverlay").style.display="flex";
+};
+
+function closeDetails(){
+
+$("detailsOverlay").style.display="none";
+
+if(detailsPosterUrl){
+URL.revokeObjectURL(detailsPosterUrl);
+detailsPosterUrl=null;
+}
+}
+
+$("detailsClose").addEventListener("click",closeDetails);
+
+$("detailsOverlay").addEventListener("click",event=>{
+if(event.target.id==="detailsOverlay") closeDetails();
+});
+
+window.deleteMovie=async id=>{
+
+const movie=movies.find(item=>item.id===id);
+if(!movie) return;
+
+if(!confirm("فیلم «"+movie.title+"» حذف شود؟")) return;
+
+try{
+
+await transaction("readwrite",store=>store.delete(id));
+
+if($("now").textContent==="در حال پخش: "+movie.title){
+$("player").pause();
+$("player").removeAttribute("src");
+$("player").load();
+$("now").textContent="یک فیلم انتخاب کن";
+
+if(playerUrl) URL.revokeObjectURL(playerUrl);
+playerUrl=null;
+}
+
+await loadMovies();
+$("status").textContent="فیلم حذف شد.";
+
+}catch(error){
+$("status").textContent="حذف انجام نشد: "+error.message;
+}
+};
+
 $("posterFile").addEventListener("change",()=>{
-  selectedPoster = $("posterFile").files[0] || null;
-  $("posterName").textContent = selectedPoster
-    ? `پوستر انتخاب شد: ${selectedPoster.name}`
-    : "هنوز پوستری انتخاب نشده";
+selectedPoster=$("posterFile").files[0] || null;
+
+$("posterName").textContent=selectedPoster
+? "پوستر انتخاب شد: "+selectedPoster.name
+: "هنوز پوستری انتخاب نشده";
 });
+
 $("videoFile").addEventListener("change",()=>{
-  selectedFile = $("videoFile").files[0] || null;
-  $("fileName").textContent = selectedFile
-    ? `فایل انتخاب شد: ${selectedFile.name} (${formatSize(selectedFile.size)})`
-    : "هنوز فایلی انتخاب نشده";
+selectedFile=$("videoFile").files[0] || null;
+
+$("fileName").textContent=selectedFile
+? "فایل انتخاب شد: "+selectedFile.name+" ("+formatSize(selectedFile.size)+")"
+: "هنوز فایلی انتخاب نشده";
 });
+
 $("add").addEventListener("click",async()=>{
-  const title = $("adminTitle").value.trim();
-  if(!title){ alert("نام فیلم را وارد کن"); return; }
-  if(!selectedFile){ alert("ابتدا فایل ویدئویی را انتخاب کن"); return; }
-  if(!selectedFile.type.startsWith("video/")){ alert("لطفاً یک فایل ویدئویی انتخاب کن"); return; }
-  $("add").disabled = true;
-  $("status").textContent = "در حال ذخیره فیلم…";
-  try{
-    await transaction("readwrite",store=>store.add({
-      title,
-      category:$("adminCat").value,
-      file:selectedFile,
-      poster:selectedPoster,
-      size:selectedFile.size,
-      addedAt:Date.now()
-    }));
-    $("adminTitle").value="";
-    $("videoFile").value="";
-    $("posterFile").value="";
-    $("fileName").textContent="هنوز فایلی انتخاب نشده";
-    $("posterName").textContent="هنوز پوستری انتخاب نشده";
-    selectedFile=null;
-    selectedPoster=null;
-    await loadMovies();
-    $("status").textContent="فیلم با موفقیت در کتابخانه گوشی ذخیره شد.";
-  }catch(error){
-    $("status").textContent = "ذخیره انجام نشد. ممکن است فضای کافی نداشته باشی. "+error.message;
-  }finally{
-    $("add").disabled = false;
-  }
+
+const title=$("adminTitle").value.trim();
+
+if(!title){
+alert("نام فیلم را وارد کن");
+return;
+}
+
+if(!selectedFile){
+alert("ابتدا فایل ویدئویی را انتخاب کن");
+return;
+}
+
+if(!selectedFile.type.startsWith("video/")){
+alert("لطفاً یک فایل ویدئویی انتخاب کن");
+return;
+}
+
+$("add").disabled=true;
+$("status").textContent="در حال ذخیره فیلم…";
+
+try{
+
+await transaction("readwrite",store=>store.add({
+title,
+category:$("adminCat").value,
+file:selectedFile,
+poster:selectedPoster,
+size:selectedFile.size,
+addedAt:Date.now()
+}));
+
+$("adminTitle").value="";
+$("videoFile").value="";
+$("posterFile").value="";
+
+$("fileName").textContent="هنوز فایلی انتخاب نشده";
+$("posterName").textContent="هنوز پوستری انتخاب نشده";
+
+selectedFile=null;
+selectedPoster=null;
+
+await loadMovies();
+
+$("status").textContent="فیلم با موفقیت در کتابخانه گوشی ذخیره شد.";
+
+}catch(error){
+
+$("status").textContent=
+"ذخیره انجام نشد. ممکن است فضای کافی نداشته باشی. "+error.message;
+
+}finally{
+$("add").disabled=false;
+}
 });
+
 $("search").addEventListener("input",render);
 $("category").addEventListener("change",render);
+
 (async()=>{
-  try{
-    db = await openDatabase();
-    if(navigator.storage && navigator.storage.persist){
-      try{ await navigator.storage.persist(); }catch(_){}
-    }
-    await loadMovies();
-    $("status").textContent = "کتابخانه آماده است.";
-  }catch(error){
-    $("catalog").innerHTML='<div class="empty">حافظه برنامه باز نشد. لطفاً برنامه را در مرورگر به‌روز باز کن.</div>';
-    $("status").textContent="خطای حافظه: "+error.message;
-  }
+
+try{
+
+db=await openDatabase();
+
+if(navigator.storage && navigator.storage.persist){
+try{await navigator.storage.persist();}catch(_){}
+}
+
+await loadMovies();
+
+$("status").textContent="کتابخانه آماده است.";
+
+}catch(error){
+
+$("catalog").innerHTML=
+'<div class="empty">حافظه برنامه باز نشد. لطفاً برنامه را در مرورگر به‌روز باز کن.</div>';
+
+$("status").textContent="خطای حافظه: "+error.message;
+}
+
 })();
 </script>
+
 </body>
 </html>
