@@ -5,70 +5,85 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
-<title>فیلم‌باز</title>
-
+<title>فیلم‌باز | سینمای اختصاصی</title>
 <style>
 *{box-sizing:border-box}
-:root{--gold:#ffdf83;--gold2:#bd8627;--bg:#080808}
-body{margin:0;background:radial-gradient(ellipse at 50% -10%,#30220b,#0b0b0b 55%,#050505);color:white;font-family:Tahoma,Arial}
-header{padding:24px 17px 18px;background:linear-gradient(120deg,#080808,#30210b,#080808);border-bottom:2px solid #bd913d}
-.head-inner,main{max-width:960px;margin:auto}
+:root{--gold:#ffe49a;--gold2:#d5a13c;--bg:#080808}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#49320d,#0b0b0b 55%,#050505);color:#fff;font-family:Tahoma,Arial}
+header{padding:20px 17px 18px;background:linear-gradient(120deg,#080808,#49320d,#080808);border-bottom:2px solid #e4b94f;box-shadow:0 8px 30px #d5a13c22}
+.head-inner,main{max-width:1000px;margin:auto}
 .topline{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand{display:flex;align-items:center;gap:12px}
-.brand-mark{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(140deg,#fff8cf,#f5d77b,#bd8627);color:#17120a;font-size:26px}
+.brand-mark{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(140deg,#fff8cf,#f5d77b,#bd8627);color:#17120a;font-size:26px;box-shadow:0 0 20px #f5d77b55}
 h1{margin:0;font-size:29px;color:#ffe49a}
-header p{font-size:12px;color:#d4c49e}
-.premium-tag{font-size:8px;color:#ffe29a;border:1px solid #bd913d;padding:8px;border-radius:30px}
+header p{font-size:12px;color:#e3d1a7}
+.premium-tag{font-size:8px;color:#ffe29a;border:1px solid #d5a13c;padding:8px;border-radius:30px}
 .hero{min-height:180px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:18px 0}
 .hero-copy{max-width:60%}
-.eyebrow{display:block;color:#d6ad53;font-size:10px;letter-spacing:2px;margin-bottom:8px}
+.eyebrow{display:block;color:#e3b94f;font-size:10px;letter-spacing:2px;margin-bottom:8px}
 .hero-copy h2{font-size:24px;line-height:1.6;color:#f5e7c5}
 .hero-copy h2 em{font-style:normal;color:#ffdf83}
-.hero-copy p{font-size:11px;line-height:2;color:#c0b8a7}
+.hero-copy p{font-size:11px;line-height:2;color:#d4c6a9}
 .hero-art{width:35%;display:grid;place-items:center}
-.poster-front{width:112px;height:150px;border:1px solid #f0cf75;border-radius:8px;background:linear-gradient(155deg,#3d2c0e,#090909);box-shadow:0 0 25px #d6a33b44;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffe49a}
+.poster-front{width:112px;height:150px;border:1px solid #f0cf75;border-radius:8px;background:linear-gradient(155deg,#68480f,#090909);box-shadow:0 0 30px #d6a33b66;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffe49a}
 .poster-front b{font-size:35px}
 .poster-front span{letter-spacing:5px}
-main{padding:20px 16px}
+main{padding:20px 15px}
 .library-intro{display:flex;align-items:end;gap:15px;margin-bottom:17px}
 .library-intro h2{font-size:19px;color:#ffe4a0;margin:0}
 .gold-line{height:2px;flex:1;background:linear-gradient(90deg,transparent,#c99b43,#ffe49a)}
-.toolbar{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:20px}
-input,select,textarea{width:100%;padding:13px;background:#121212;color:white;border:1px solid #80612c;border-radius:10px;font:inherit;outline:none}
+.toolbar{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:22px}
+input,select,textarea{width:100%;padding:13px;background:#121212;color:white;border:1px solid #a17b32;border-radius:10px;font:inherit;outline:none}
 textarea{min-height:90px;resize:vertical;line-height:1.9}
 input:focus,select:focus,textarea:focus{border-color:#ffe08a}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
-.section-head h2{font-size:16px;color:#f8e6bd}
-.count{color:#ffe5a0;background:#211a0c;border:1px solid #b78a38;padding:6px 10px;border-radius:30px;font-size:11px}
+select option{background:#17130c;color:white}
+.section{margin:27px 0}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;gap:8px}
+.section-head h2{font-size:16px;color:#ffe6ad;margin:0}
+.count{color:#ffe5a0;background:#211a0c;border:1px solid #b78a38;padding:6px 10px;border-radius:30px;font-size:11px;white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.movie,.panel{background:linear-gradient(150deg,#242016,#14120e,#0d0d0d);border:1px solid #8c692c;border-radius:13px;box-shadow:0 7px 24px #0009}
+.movie,.panel{background:linear-gradient(150deg,#302615,#17130d,#0d0d0d);border:1px solid #a17b32;border-radius:13px;box-shadow:0 7px 24px #0009}
 .movie{padding:9px;min-width:0}
-.poster{height:175px;display:grid;place-items:center;background:#17130c;border:2px solid #bd913e;border-radius:8px;margin-bottom:10px;overflow:hidden;font-size:35px;color:#e9c56b}
+.poster{height:175px;display:grid;place-items:center;background:#17130c;border:2px solid #d0a448;border-radius:8px;margin-bottom:10px;overflow:hidden;font-size:35px;color:#e9c56b}
 .poster img{width:100%;height:100%;object-fit:cover}
 .movie b{display:block;font-size:13px;line-height:1.8;color:#ffe9b9;overflow-wrap:anywhere}
-.movie p{font-size:11px;color:#d0bd91;line-height:1.8}
+.movie p{font-size:11px;color:#d0bd91;line-height:1.8;margin:6px 0}
 .movie button,button{width:100%;padding:11px;margin:4px 0;border-radius:9px;border:1px solid #ffe9a2;background:linear-gradient(115deg,#fff2b7,#d5a13c,#f9df91);color:#1b1305;font:inherit;font-weight:bold;cursor:pointer}
-button.secondary{background:#29241a;color:#f5dfaa;border:1px solid #9c7938}
+button.secondary{background:#29241a;color:#f5dfaa;border:1px solid #b28a40}
 button.danger{background:#64251d;color:white;border:1px solid #bd6845}
+button:disabled{opacity:.5}
+.featured{display:grid;grid-template-columns:1fr;gap:14px;padding:14px;background:linear-gradient(120deg,#3b2a0d,#17130c,#090909);border:1px solid #e3b94f;border-radius:16px;box-shadow:0 0 25px #d6a33b22}
+.featured-poster{height:190px;border:1px solid #d5a13c;border-radius:11px;overflow:hidden;background:#100d08;display:grid;place-items:center;color:#ffe49a;font-size:40px}
+.featured-poster img{width:100%;height:100%;object-fit:cover}
+.featured h3{color:#ffe49a;font-size:21px;margin:8px 0}
+.featured p{font-size:12px;color:#ddcba5;line-height:2}
+.featured-label{color:#ffe08a;font-size:11px}
+.empty{grid-column:1/-1;padding:25px 10px;text-align:center;color:#e2d0a8;background:#17130c;border:1px dashed #9a742e;border-radius:12px}
 .panel{padding:16px;margin-top:20px}
 .panel h2{font-size:17px;color:#ffdc82;margin:0 0 12px}
-video{width:100%;max-height:65vh;margin-top:10px;background:#000;border:1px solid #9a742e;border-radius:10px}
+video{width:100%;max-height:65vh;margin-top:10px;background:#000;border:1px solid #c69a43;border-radius:10px}
 .hint{font-size:12px;color:#c0b49b;line-height:2}
 label{display:block;margin:10px 0 5px;color:#e8c56b;font-size:13px}
 #status{color:#ffdf83;font-size:13px;min-height:24px}
-.empty{grid-column:1/-1;padding:25px 10px;text-align:center;color:#e2d0a8;background:#17130c;border:1px dashed #9a742e;border-radius:12px}
 .details-overlay{display:none;position:fixed;inset:0;z-index:9999;background:#000e;padding:18px;align-items:center;justify-content:center}
-.details-box{width:100%;max-width:430px;max-height:90vh;overflow:auto;background:linear-gradient(145deg,#30230e,#101010);border:1px solid #d2a94e;border-radius:17px;padding:17px}
+.details-box{width:100%;max-width:430px;max-height:90vh;overflow:auto;background:linear-gradient(145deg,#30230e,#101010);border:1px solid #e0b84f;border-radius:17px;padding:17px}
 .details-poster{width:100%;height:220px;object-fit:contain;background:#080808;border:1px solid #bd913e;border-radius:10px}
 .details-box h2{color:#ffe49a}
 .details-info{color:#e0d0ae;font-size:13px;line-height:2.2;white-space:pre-wrap}
 .rating{color:#ffdf83;font-size:15px}
-@media(min-width:600px){.toolbar{grid-template-columns:1.5fr 1fr}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:220px}}
+footer{text-align:center;padding:25px 10px;color:#a9905c;font-size:10px}
+@media(min-width:600px){
+.toolbar{grid-template-columns:1.5fr 1fr}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.poster{height:220px}
+.featured{grid-template-columns:40% 1fr;align-items:center}
+.featured-poster{height:230px}
+}
 @media(min-width:850px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
-
 <body>
+
 <header>
 <div class="head-inner">
 <div class="topline">
@@ -80,7 +95,7 @@ label{display:block;margin:10px 0 5px;color:#e8c56b;font-size:13px}
 </div>
 <div class="hero">
 <div class="hero-copy">
-<span class="eyebrow">سینمای خانگی تو</span>
+<span class="eyebrow">سینمای اختصاصی تو</span>
 <h2>هر فیلم،<br><em>یک تجربه تازه</em></h2>
 <p>مجموعه شخصی‌ات را بساز و هر زمان خواستی تماشا کن.</p>
 </div>
@@ -107,14 +122,40 @@ label{display:block;margin:10px 0 5px;color:#e8c56b;font-size:13px}
 </select>
 </div>
 
-<div class="section-head">
-<h2>همه فیلم‌ها</h2>
-<span class="count" id="movieCount">۰ فیلم</span>
+<div id="homeSections">
+<section class="section">
+<div class="section-head"><h2>✨ فیلم ویژه</h2><span class="count">پیشنهاد فیلم‌باز</span></div>
+<div id="featured"></div>
+</section>
+
+<section class="section">
+<div class="section-head"><h2>🆕 تازه‌ترین فیلم‌ها</h2><span class="count">تازه اضافه‌شده</span></div>
+<div id="latest" class="grid"></div>
+</section>
+
+<section class="section">
+<div class="section-head"><h2>⭐ محبوب‌ترین‌ها</h2><span class="count">بالاترین امتیاز</span></div>
+<div id="popular" class="grid"></div>
+</section>
+
+<section class="section">
+<div class="section-head"><h2>🇮🇷 سینمای ایران</h2><span class="count">فیلم‌های ایرانی</span></div>
+<div id="iranian" class="grid"></div>
+</section>
+
+<section class="section">
+<div class="section-head"><h2>🌍 سینمای جهان</h2><span class="count">خارجی و سریال</span></div>
+<div id="foreign" class="grid"></div>
+</section>
 </div>
 
-<div id="catalog" class="grid">
-<div class="empty">در حال بارگذاری…</div>
+<section class="section" id="searchSection" style="display:none">
+<div class="section-head">
+<h2>نتایج جست‌وجو</h2>
+<span class="count" id="movieCount">۰ فیلم</span>
 </div>
+<div id="catalog" class="grid"></div>
+</section>
 
 <div class="details-overlay" id="detailsOverlay">
 <div class="details-box">
@@ -152,17 +193,10 @@ label{display:block;margin:10px 0 5px;color:#e8c56b;font-size:13px}
 <label>ژانر فیلم</label>
 <select id="adminGenre">
 <option value="">انتخاب ژانر</option>
-<option>اکشن</option>
-<option>کمدی</option>
-<option>درام</option>
-<option>ترسناک</option>
-<option>عاشقانه</option>
-<option>علمی تخیلی</option>
-<option>ماجراجویی</option>
-<option>جنایی</option>
-<option>انیمیشن</option>
-<option>مستند</option>
-<option>سایر</option>
+<option>اکشن</option><option>کمدی</option><option>درام</option>
+<option>ترسناک</option><option>عاشقانه</option><option>علمی تخیلی</option>
+<option>ماجراجویی</option><option>جنایی</option><option>انیمیشن</option>
+<option>مستند</option><option>سایر</option>
 </select>
 
 <label>امتیاز فیلم از ۱۰</label>
@@ -184,6 +218,8 @@ label{display:block;margin:10px 0 5px;color:#e8c56b;font-size:13px}
 <p class="hint">اطلاعات و فایل‌ها در حافظه محلی برنامه ذخیره می‌شوند. از فایل‌های اصلی خود نسخه پشتیبان داشته باش.</p>
 </div>
 </main>
+
+<footer>FILMBAZ · PRIVATE CINEMA</footer>
 
 <script>
 "use strict";
@@ -245,21 +281,19 @@ return bytes>=1073741824
 :(bytes/1048576).toFixed(0)+" مگابایت";
 }
 
-function render(){
-posterUrls.forEach(url=>URL.revokeObjectURL(url));
-posterUrls=[];
+function sortedNewest(items){
+return [...items].sort((a,b)=>(b.addedAt||0)-(a.addedAt||0));
+}
 
-const query=$("search").value.trim().toLocaleLowerCase("fa");
-const category=$("category").value;
+function sortedPopular(items){
+return [...items].sort((a,b)=>{
+const ar=a.rating===""||a.rating===undefined?-1:Number(a.rating);
+const br=b.rating===""||b.rating===undefined?-1:Number(b.rating);
+return br-ar||(b.addedAt||0)-(a.addedAt||0);
+});
+}
 
-const list=movies.filter(movie=>
-(category==="همه"||movie.category===category)&&
-movie.title.toLocaleLowerCase("fa").includes(query)
-);
-
-$("movieCount").textContent=list.length.toLocaleString("fa")+" فیلم";
-
-$("catalog").innerHTML=list.length?list.map(movie=>{
+function movieCard(movie){
 const posterUrl=movie.poster?URL.createObjectURL(movie.poster):null;
 if(posterUrl)posterUrls.push(posterUrl);
 
@@ -273,7 +307,60 @@ return `
 <button class="secondary" onclick="playMovie(${movie.id})">تماشا</button>
 <button class="danger" onclick="deleteMovie(${movie.id})">حذف فیلم</button>
 </article>`;
-}).join(""):'<div class="empty">هنوز فیلمی در این دسته نیست.</div>';
+}
+
+function fillGrid(id,items,message){
+$(id).innerHTML=items.length?items.map(movieCard).join("")
+:`<div class="empty">${message}</div>`;
+}
+
+function render(){
+posterUrls.forEach(url=>URL.revokeObjectURL(url));
+posterUrls=[];
+
+const query=$("search").value.trim().toLocaleLowerCase("fa");
+const category=$("category").value;
+const searching=query!==""||category!=="همه";
+
+$("homeSections").style.display=searching?"none":"block";
+$("searchSection").style.display=searching?"block":"none";
+
+if(searching){
+const list=movies.filter(movie=>
+(category==="همه"||movie.category===category)&&
+movie.title.toLocaleLowerCase("fa").includes(query)
+);
+$("movieCount").textContent=list.length.toLocaleString("fa")+" فیلم";
+fillGrid("catalog",list,"فیلمی با این مشخصات پیدا نشد.");
+return;
+}
+
+if(!movies.length){
+$("featured").innerHTML='<div class="empty">هنوز فیلمی اضافه نکرده‌ای. اولین فیلمت را وارد کن!</div>';
+}else{
+const featured=sortedPopular(movies)[0];
+const featuredPoster=featured.poster?URL.createObjectURL(featured.poster):null;
+if(featuredPoster)posterUrls.push(featuredPoster);
+
+$("featured").innerHTML=`
+<div class="featured">
+<div class="featured-poster">${featuredPoster?`<img src="${featuredPoster}" alt="پوستر فیلم ویژه">`:"▶"}</div>
+<div>
+<span class="featured-label">✦ انتخاب ویژه فیلم‌باز</span>
+<h3>${safe(featured.title)}</h3>
+<p>${safe(featured.category)} · ${safe(featured.year||"سال ثبت نشده")}</p>
+<p>⭐ امتیاز: ${featured.rating!==undefined&&featured.rating!==""?safe(featured.rating):"ثبت نشده"} از ۱۰</p>
+<p>${safe(featured.story||"برای این فیلم هنوز خلاصه داستان ثبت نشده است.")}</p>
+<button onclick="openDetails(${featured.id})">مشاهده جزئیات</button>
+<button class="secondary" onclick="playMovie(${featured.id})">▶ تماشای فیلم ویژه</button>
+</div>
+</div>`;
+}
+
+fillGrid("latest",sortedNewest(movies).slice(0,4),"هنوز فیلم تازه‌ای اضافه نشده است.");
+fillGrid("popular",sortedPopular(movies).filter(m=>m.rating!==""&&m.rating!==undefined).slice(0,4),"هنوز امتیازی برای فیلم‌ها ثبت نشده است.");
+fillGrid("iranian",sortedNewest(movies.filter(m=>m.category==="ایرانی")).slice(0,4),"هنوز فیلم ایرانی اضافه نشده است.");
+fillGrid("foreign",sortedNewest(movies.filter(m=>m.category==="خارجی"||m.category==="سریال")).slice(0,4),"هنوز فیلم خارجی یا سریالی اضافه نشده است.");
 }
 
 window.playMovie=async id=>{
@@ -284,7 +371,9 @@ playerUrl=URL.createObjectURL(movie.file);
 $("player").src=playerUrl;
 $("now").textContent="در حال پخش: "+movie.title;
 $("player").load();
-$("player").play().catch(()=>{$("now").textContent="برای شروع پخش، دکمه ▶ را بزن."});
+$("player").play().catch(()=>{
+$("now").textContent="برای شروع پخش، دکمه ▶ را بزن.";
+});
 };
 
 window.openDetails=id=>{
@@ -307,7 +396,6 @@ poster.style.display="none";
 }
 
 $("detailsTitle").textContent=movie.title;
-
 const rating=movie.rating!==undefined&&movie.rating!==""
 ?movie.rating+"/۱۰":"ثبت نشده";
 
@@ -365,7 +453,9 @@ $("status").textContent="حذف انجام نشد: "+error.message;
 
 $("posterFile").addEventListener("change",()=>{
 selectedPoster=$("posterFile").files[0]||null;
-$("posterName").textContent=selectedPoster?"پوستر انتخاب شد: "+selectedPoster.name:"هنوز پوستری انتخاب نشده";
+$("posterName").textContent=selectedPoster
+?"پوستر انتخاب شد: "+selectedPoster.name
+:"هنوز پوستری انتخاب نشده";
 });
 
 $("videoFile").addEventListener("change",()=>{
@@ -383,11 +473,9 @@ const ratingValue=$("adminRating").value.trim();
 if(!title){alert("نام فیلم را وارد کن");return}
 if(!selectedFile){alert("ابتدا فایل ویدئویی را انتخاب کن");return}
 if(!selectedFile.type.startsWith("video/")){alert("لطفاً فایل ویدئویی انتخاب کن");return}
-
 if(year&&(Number(year)<1888||Number(year)>2100)){
 alert("سال تولید معتبر نیست");return;
 }
-
 if(ratingValue&&(Number(ratingValue)<0||Number(ratingValue)>10)){
 alert("امتیاز باید بین صفر تا ۱۰ باشد");return;
 }
@@ -416,16 +504,13 @@ $("adminStory").value="";
 $("adminGenre").value="";
 $("videoFile").value="";
 $("posterFile").value="";
-
 $("fileName").textContent="هنوز فایلی انتخاب نشده";
 $("posterName").textContent="هنوز پوستری انتخاب نشده";
-
 selectedFile=null;
 selectedPoster=null;
 
 await loadMovies();
-$("status").textContent="فیلم با تمام اطلاعات ذخیره شد.";
-
+$("status").textContent="فیلم با موفقیت ذخیره شد.";
 }catch(error){
 $("status").textContent="ذخیره انجام نشد: "+error.message;
 }finally{
@@ -445,7 +530,7 @@ try{await navigator.storage.persist()}catch(_){}
 await loadMovies();
 $("status").textContent="کتابخانه آماده است.";
 }catch(error){
-$("catalog").innerHTML='<div class="empty">حافظه برنامه باز نشد.</div>';
+$("homeSections").innerHTML='<div class="empty">حافظه برنامه باز نشد.</div>';
 $("status").textContent="خطای حافظه: "+error.message;
 }
 })();
