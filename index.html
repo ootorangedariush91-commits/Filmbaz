@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -65,7 +64,6 @@ button:disabled{opacity:.5}
 .panel h2{font-size:17px;color:#ffdc82;margin:0 0 12px}
 video{width:100%;max-height:65vh;margin-top:10px;background:#000;border:1px solid #c69a43;border-radius:10px}
 .hint{font-size:12px;color:#c0b49b;line-height:2}
-label{display:block;margin:10px 0 5px;color:#e8c56b;font-size:13px}
 #status{color:#ffdf83;font-size:13px;min-height:24px}
 .details-overlay{display:none;position:fixed;inset:0;z-index:9999;background:#000e;padding:18px;align-items:center;justify-content:center}
 .details-box{width:100%;max-width:430px;max-height:90vh;overflow:auto;background:linear-gradient(145deg,#30230e,#101010);border:1px solid #e0b84f;border-radius:17px;padding:17px}
@@ -74,6 +72,9 @@ label{display:block;margin:10px 0 5px;color:#e8c56b;font-size:13px}
 .details-info{color:#e0d0ae;font-size:13px;line-height:2.2;white-space:pre-wrap}
 .rating{color:#ffdf83;font-size:15px}
 .edit-form{display:none;border-top:1px solid #8e6a2c;margin-top:15px;padding-top:12px}
+.status-label{display:block;margin:13px 0 5px;color:#ffe49a;font-size:13px}
+.status-select{border-color:#d5a13c;background:#17130c}
+.status-pill{display:inline-block;margin:5px 0;padding:5px 8px;border-radius:20px;background:#29200d;border:1px solid #a17b32;color:#ffe49a;font-size:10px}
 footer{text-align:center;padding:25px 10px;color:#a9905c;font-size:10px}
 @media(min-width:600px){
 .toolbar{grid-template-columns:1.5fr 1fr}
@@ -131,8 +132,14 @@ footer{text-align:center;padding:25px 10px;color:#a9905c;font-size:10px}
 <option value="favorites">⭐ فقط علاقه‌مندی‌ها</option>
 </select>
 <select id="watchFilter">
-<option value="all">همه وضعیت‌های تماشا</option>
+<option value="all">همه فیلم‌ها</option>
 <option value="watch">🎬 فقط تماشای بعدی</option>
+</select>
+<select id="watchStatusFilter">
+<option value="all">🎞️ همه وضعیت‌های تماشا</option>
+<option value="unwatched">⚪ ندیده‌ام</option>
+<option value="watching">🟡 در حال تماشا</option>
+<option value="watched">🟢 تماشا کرده‌ام</option>
 </select>
 </div>
 
@@ -169,6 +176,15 @@ footer{text-align:center;padding:25px 10px;color:#a9905c;font-size:10px}
 <img id="detailsPoster" class="details-poster" alt="پوستر فیلم">
 <h2 id="detailsTitle"></h2>
 <div id="detailsInfo" class="details-info"></div>
+
+<label class="status-label" for="detailsWatchStatus">🎬 وضعیت تماشای این فیلم</label>
+<select id="detailsWatchStatus" class="status-select">
+<option value="unwatched">⚪ هنوز ندیده‌ام</option>
+<option value="watching">🟡 در حال تماشا</option>
+<option value="watched">🟢 تماشا کرده‌ام</option>
+</select>
+<p class="hint" id="watchStatusMessage">وضعیت تماشا را انتخاب کن؛ خودکار ذخیره می‌شود.</p>
+
 <button id="detailsPlay">▶ پخش فیلم</button>
 <button class="favorite" id="detailsFavorite">☆ افزودن به علاقه‌مندی‌ها</button>
 <button class="watch" id="detailsWatch">＋ افزودن به تماشای بعدی</button>
@@ -279,6 +295,14 @@ function formatSize(bytes){
 if(!bytes)return "حجم نامشخص";
 return bytes>=1073741824?(bytes/1073741824).toFixed(1)+" گیگابایت":(bytes/1048576).toFixed(0)+" مگابایت";
 }
+function getWatchStatus(movie){
+return ["unwatched","watching","watched"].includes(movie.watchStatus)?movie.watchStatus:"unwatched";
+}
+function watchStatusName(status){
+if(status==="watching")return "🟡 در حال تماشا";
+if(status==="watched")return "🟢 تماشا کرده‌ام";
+return "⚪ ندیده‌ام";
+}
 function sortedNewest(items){return [...items].sort((a,b)=>(b.addedAt||0)-(a.addedAt||0))}
 function sortedPopular(items){
 return [...items].sort((a,b)=>{
@@ -287,7 +311,6 @@ const br=b.rating===""||b.rating===undefined?-1:Number(b.rating);
 return br-ar||(b.addedAt||0)-(a.addedAt||0);
 });
 }
-
 function sortCatalog(items){
 const order=$("sortOrder").value;
 const list=[...items];
@@ -299,12 +322,9 @@ const br=b.rating===""||b.rating===undefined?-1:Number(b.rating);
 return br-ar||(b.addedAt||0)-(a.addedAt||0);
 });
 }
-if(order==="title"){
-return list.sort((a,b)=>String(a.title||"").localeCompare(String(b.title||""),"fa"));
-}
+if(order==="title")return list.sort((a,b)=>String(a.title||"").localeCompare(String(b.title||""),"fa"));
 return list;
 }
-
 function detailsText(movie){
 const rating=movie.rating!==undefined&&movie.rating!==""?movie.rating+"/۱۰":"ثبت نشده";
 return "دسته‌بندی: "+movie.category+
@@ -314,12 +334,12 @@ return "دسته‌بندی: "+movie.category+
 "\nحجم فیلم: "+formatSize(movie.size)+
 "\nعلاقه‌مندی: "+(movie.favorite===true?"⭐ بله":"خیر")+
 "\nتماشای بعدی: "+(movie.watchLater===true?"🎬 بله":"خیر")+
+"\nوضعیت تماشا: "+watchStatusName(getWatchStatus(movie))+
 "\n\nخلاصه داستان:\n"+(movie.story||"توضیحی ثبت نشده است.");
 }
 
 window.toggleFavorite=async id=>{
-const movie=movies.find(m=>m.id===id);
-if(!movie)return;
+const movie=movies.find(m=>m.id===id);if(!movie)return;
 try{
 await transaction("readwrite",store=>store.put({...movie,favorite:movie.favorite!==true}));
 await loadMovies();
@@ -329,8 +349,7 @@ if(currentDetailsId===id)refreshDetails();
 };
 
 window.toggleWatchLater=async id=>{
-const movie=movies.find(m=>m.id===id);
-if(!movie)return;
+const movie=movies.find(m=>m.id===id);if(!movie)return;
 try{
 await transaction("readwrite",store=>store.put({...movie,watchLater:movie.watchLater!==true}));
 await loadMovies();
@@ -339,16 +358,32 @@ if(currentDetailsId===id)refreshDetails();
 }catch(error){$("status").textContent="ذخیره انجام نشد: "+error.message}
 };
 
+async function saveWatchStatus(id,status){
+const movie=movies.find(m=>m.id===id);
+if(!movie)return;
+if(!["unwatched","watching","watched"].includes(status))return;
+try{
+await transaction("readwrite",store=>store.put({...movie,watchStatus:status}));
+await loadMovies();
+$("watchStatusMessage").textContent="وضعیت تماشا ذخیره شد ✓";
+if(currentDetailsId===id)refreshDetails();
+}catch(error){
+$("watchStatusMessage").textContent="ذخیره انجام نشد: "+error.message;
+}
+}
+
 function movieCard(movie){
 const url=movie.poster?URL.createObjectURL(movie.poster):null;
 if(url)posterUrls.push(url);
 const isFavorite=movie.favorite===true;
 const isWatchLater=movie.watchLater===true;
+const status=getWatchStatus(movie);
 return `<article class="movie">
 <div class="poster">${url?`<img src="${url}" alt="پوستر">`:"▶"}</div>
 <b>${safe(movie.title)}</b>
 <p>${safe(movie.category)} · ${formatSize(movie.size)}</p>
 <p class="rating">⭐ ${movie.rating!==undefined&&movie.rating!==""?safe(movie.rating):"بدون امتیاز"}/۱۰</p>
+<span class="status-pill">${watchStatusName(status)}</span>
 <button onclick="openDetails(${movie.id})">جزئیات فیلم</button>
 <button class="favorite" onclick="toggleFavorite(${movie.id})">${isFavorite?"⭐ حذف از علاقه‌مندی‌ها":"☆ افزودن به علاقه‌مندی‌ها"}</button>
 <button class="watch" onclick="toggleWatchLater(${movie.id})">${isWatchLater?"✓ حذف از تماشای بعدی":"＋ افزودن به تماشای بعدی"}</button>
@@ -359,6 +394,7 @@ return `<article class="movie">
 function fillGrid(id,items,message){
 $(id).innerHTML=items.length?items.map(movieCard).join(""):`<div class="empty">${message}</div>`;
 }
+
 function render(){
 posterUrls.forEach(url=>URL.revokeObjectURL(url));
 posterUrls=[];
@@ -367,7 +403,8 @@ const category=$("category").value;
 const order=$("sortOrder").value;
 const favoriteFilter=$("favoriteFilter").value;
 const watchFilter=$("watchFilter").value;
-const searching=query!==""||category!=="همه"||order!=="default"||favoriteFilter==="favorites"||watchFilter==="watch";
+const statusFilter=$("watchStatusFilter").value;
+const searching=query!==""||category!=="همه"||order!=="default"||favoriteFilter==="favorites"||watchFilter==="watch"||statusFilter!=="all";
 $("homeSections").style.display=searching?"none":"block";
 $("searchSection").style.display=searching?"block":"none";
 
@@ -376,11 +413,13 @@ const list=movies.filter(m=>
 (category==="همه"||m.category===category)&&
 (favoriteFilter!=="favorites"||m.favorite===true)&&
 (watchFilter!=="watch"||m.watchLater===true)&&
+(statusFilter==="all"||getWatchStatus(m)===statusFilter)&&
 String(m.title||"").toLocaleLowerCase("fa").includes(query)
 );
 const sortedList=sortCatalog(list);
 $("movieCount").textContent=sortedList.length.toLocaleString("fa")+" فیلم";
-if(watchFilter==="watch"&&favoriteFilter==="favorites")$("catalogHeading").textContent="⭐🎬 علاقه‌مندی‌های تماشای بعدی";
+if(statusFilter!=="all")$("catalogHeading").textContent="🎬 "+watchStatusName(statusFilter);
+else if(watchFilter==="watch"&&favoriteFilter==="favorites")$("catalogHeading").textContent="⭐🎬 علاقه‌مندی‌های تماشای بعدی";
 else if(watchFilter==="watch")$("catalogHeading").textContent="🎬 لیست تماشای بعدی";
 else if(favoriteFilter==="favorites")$("catalogHeading").textContent="⭐ فیلم‌های علاقه‌مندی";
 else $("catalogHeading").textContent=query||category!=="همه"?"نتایج جست‌وجو":"همه فیلم‌ها";
@@ -426,6 +465,7 @@ if(!movie)return;
 $("detailsFavorite").textContent=movie.favorite===true?"⭐ حذف از علاقه‌مندی‌ها":"☆ افزودن به علاقه‌مندی‌ها";
 $("detailsWatch").textContent=movie.watchLater===true?"✓ حذف از تماشای بعدی":"＋ افزودن به تماشای بعدی";
 $("detailsInfo").textContent=detailsText(movie);
+$("detailsWatchStatus").value=getWatchStatus(movie);
 }
 
 window.openDetails=id=>{
@@ -436,6 +476,8 @@ $("editToggle").style.display="block";
 $("detailsPlay").style.display="block";
 $("detailsFavorite").style.display="block";
 $("detailsWatch").style.display="block";
+$("detailsWatchStatus").disabled=false;
+$("watchStatusMessage").textContent="وضعیت تماشا را انتخاب کن؛ خودکار ذخیره می‌شود.";
 $("editStatus").textContent="";
 if(detailsPosterUrl){URL.revokeObjectURL(detailsPosterUrl);detailsPosterUrl=null}
 const poster=$("detailsPoster");
@@ -447,6 +489,13 @@ $("detailsPlay").onclick=()=>{playMovie(movie.id);closeDetails()};
 $("detailsOverlay").style.display="flex";
 };
 
+$("detailsWatchStatus").addEventListener("change",async()=>{
+if(currentDetailsId!==null){
+$("detailsWatchStatus").disabled=true;
+await saveWatchStatus(currentDetailsId,$("detailsWatchStatus").value);
+$("detailsWatchStatus").disabled=false;
+}
+});
 $("detailsFavorite").addEventListener("click",async()=>{
 if(currentDetailsId!==null)await toggleFavorite(currentDetailsId);
 });
@@ -476,6 +525,7 @@ $("editToggle").style.display="none";
 $("detailsPlay").style.display="none";
 $("detailsFavorite").style.display="none";
 $("detailsWatch").style.display="none";
+$("detailsWatchStatus").disabled=true;
 });
 
 $("cancelEdit").addEventListener("click",()=>{
@@ -484,6 +534,7 @@ $("editToggle").style.display="block";
 $("detailsPlay").style.display="block";
 $("detailsFavorite").style.display="block";
 $("detailsWatch").style.display="block";
+$("detailsWatchStatus").disabled=false;
 });
 
 $("saveEdit").addEventListener("click",async()=>{
@@ -556,7 +607,7 @@ await transaction("readwrite",store=>store.add({
 title,category:$("adminCat").value,year,genre:$("adminGenre").value,
 rating:ratingValue===""?"":Number(ratingValue),story:$("adminStory").value.trim(),
 file:selectedFile,poster:selectedPoster,size:selectedFile.size,addedAt:Date.now(),
-favorite:false,watchLater:false
+favorite:false,watchLater:false,watchStatus:"unwatched"
 }));
 $("adminTitle").value="";$("adminYear").value="";$("adminRating").value="";
 $("adminStory").value="";$("adminGenre").value="";$("videoFile").value="";$("posterFile").value="";
@@ -572,6 +623,7 @@ $("category").addEventListener("change",render);
 $("sortOrder").addEventListener("change",render);
 $("favoriteFilter").addEventListener("change",render);
 $("watchFilter").addEventListener("change",render);
+$("watchStatusFilter").addEventListener("change",render);
 
 (async()=>{
 try{
