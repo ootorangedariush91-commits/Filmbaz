@@ -7,12 +7,12 @@
 <title>فیلم‌باز</title>
 <style>
 *{box-sizing:border-box}
-:root{--gold:#f0cf70;--gold2:#a97920;--bg:#090909;--panel:#151515;--line:#59451f;--muted:#b9b3a7}
+:root{--gold:#e5bd59;--gold2:#b88a2c;--bg:#0d0d0f;--panel:#19191c;--line:#333238;--muted:#aaa}
 body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Tahoma,Arial,sans-serif}
-header{padding:26px 18px 22px;background:radial-gradient(ellipse at 85% 0%,#5b4318 0%,transparent 48%),linear-gradient(120deg,#080808,#211a0b);border-bottom:1px solid #9b7429;box-shadow:0 8px 28px #0009}
+header{padding:26px 18px 22px;background:radial-gradient(ellipse at 85% 0%,#493817 0%,transparent 48%),linear-gradient(120deg,#111114,#211b10);border-bottom:1px solid #604a20}
 .head-inner,main{max-width:960px;margin:auto}
 .brand{display:flex;align-items:center;gap:12px}
-.brand-mark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#fff0a8,#d5a83e 55%,#8b621b);color:#17120a;font-size:25px;box-shadow:0 0 0 2px #8f6b2b,0 5px 22px #000b}
+.brand-mark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#f1d27c,#9b7021);color:#17120a;font-size:25px;box-shadow:0 5px 20px #0008}
 h1{color:var(--gold);margin:0;font-size:28px;letter-spacing:-1px}
 header p{color:#c9c2b4;margin:8px 0 0;font-size:13px}
 .header-note{margin-top:20px;padding:13px 15px;border:1px solid #5a4828;border-radius:13px;background:#15130fbb;color:#e8d9b7;font-size:13px;line-height:1.9}
@@ -22,15 +22,15 @@ input,select{padding:13px 14px;background:#1b1b1f;color:white;border:1px solid #
 input:focus,select:focus{border-color:var(--gold2)}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 13px}
 h2{color:var(--gold);font-size:18px;margin:0}
-.count{font-size:11px;color:#cdb778;background:#241d0e;border:1px solid #806126;padding:5px 9px;border-radius:30px;white-space:nowrap}
+.count{font-size:11px;color:#cdb778;background:#292316;border:1px solid #4a3b1e;padding:5px 9px;border-radius:30px;white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.movie,.panel{background:linear-gradient(160deg,#1d1b17,#111);padding:11px;border:1px solid #69501f;border-radius:14px;min-width:0}
-.movie{box-shadow:0 5px 18px #0008, inset 0 0 0 1px #ffffff05}
-.poster{height:174px;background:linear-gradient(135deg,#352a16,#101010);display:grid;place-items:center;font-size:34px;color:var(--gold);border:1px solid #8a6829;border-radius:9px;margin-bottom:11px;overflow:hidden;box-shadow:0 3px 12px #0009}
+.movie,.panel{background:linear-gradient(160deg,#202024,#171719);padding:11px;border:1px solid var(--line);border-radius:14px;min-width:0}
+.movie{box-shadow:0 5px 16px #0003}
+.poster{height:174px;background:linear-gradient(135deg,#302719,#171717);display:grid;place-items:center;font-size:34px;color:var(--gold);border-radius:9px;margin-bottom:11px;overflow:hidden}
 .poster img{width:100%;height:100%;object-fit:cover;display:block}
 .movie b{display:block;overflow-wrap:anywhere;font-size:14px;line-height:1.7}
 .movie p{color:var(--muted);font-size:11px;margin:5px 0 9px}
-button{padding:11px 13px;background:linear-gradient(135deg,#ffeb9a,#d4a83f 58%,#a87924);color:#17120a;border:1px solid #f5d77c;border-radius:9px;font-weight:bold;box-shadow:0 3px 10px #0007;margin:4px 0;font:inherit;cursor:pointer}
+button{padding:11px 13px;background:linear-gradient(135deg,#efd17b,#bd9138);color:#17120a;border:0;border-radius:9px;font-weight:bold;margin:4px 0;font:inherit;cursor:pointer}
 button.secondary{background:#303035;color:#eee;border:1px solid #49484e}
 button.danger{background:#642626;color:#fff}
 .movie button{width:100%;font-size:12px}
@@ -47,19 +47,101 @@ label{display:block;margin-top:8px}
 #add{width:100%;margin-top:10px}
 @media(min-width:600px){.toolbar{grid-template-columns:1.5fr 1fr}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:220px}}
 @media(min-width:850px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Premium cinema styling */
+:root{--gold:#e9c56b;--gold2:#9f7425;--bg:#080808;--panel:#151515;--line:#4b3b20;--muted:#aaa}
+body{background:radial-gradient(ellipse at 50% -20%,#29200e 0%,#0b0b0c 43%,#080808 100%);letter-spacing:.05px}
+header{padding:25px 18px 0;background:linear-gradient(115deg,#080808 0%,#15120b 58%,#090909 100%);border-bottom:1px solid #765a27;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;left:-90px;top:-170px;width:360px;height:360px;border-radius:50%;border:1px solid #9b772b22;box-shadow:0 0 0 24px #9b772b0a,0 0 0 50px #9b772b08;pointer-events:none}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.brand-mark{width:51px;height:51px;border-radius:16px;background:linear-gradient(145deg,#fff0ad,#d8ad4d 52%,#78551b);box-shadow:0 0 22px #c79a3b33, inset 0 1px #fff9}
+h1{font-size:29px;text-shadow:0 2px 16px #d5a94333}
+header p{letter-spacing:.3px}
+.premium-tag{font-size:8px;letter-spacing:2px;color:#d8b65d;border:1px solid #745a2c;padding:7px 9px;border-radius:30px;white-space:nowrap}
+.hero{min-height:210px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1;padding:19px 0 18px}
+.hero-copy{max-width:58%;position:relative;z-index:2}
+.eyebrow{display:block;color:#b9954b;font-size:9px;letter-spacing:2px;margin-bottom:7px}
+.hero-copy h2{font-size:25px;line-height:1.55;color:#f5e7c5;margin:0 0 7px}
+.hero-copy h2 em{font-style:normal;color:#e6bd5b}
+.hero-copy p{font-size:11px;line-height:2;color:#c0b8a7;margin:0 0 10px}
+.hero-link{display:inline-flex;align-items:center;gap:13px;color:#17120a;background:linear-gradient(110deg,#f4d982,#b9872c);padding:9px 13px;border-radius:7px;text-decoration:none;font-size:11px;font-weight:bold;box-shadow:0 5px 20px #0008}
+.hero-link span{font-size:16px}
+.hero-art{height:185px;width:40%;max-width:210px;position:relative;display:flex;align-items:center;justify-content:center}
+.poster-back{position:absolute;width:105px;height:150px;transform:rotate(12deg) translate(20px,2px);border:1px solid #b68a39;border-radius:7px;background:linear-gradient(150deg,#4b3716,#121212 65%);box-shadow:0 8px 24px #000b}
+.poster-front{position:relative;width:112px;height:160px;transform:rotate(-7deg);border:1px solid #d3aa54;border-radius:7px;background:linear-gradient(155deg,#1c1a14,#090909 55%,#443216);box-shadow:0 12px 32px #000d,inset 0 0 0 4px #d4ad4a18;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#edcd79}
+.poster-front:before{content:"";position:absolute;inset:8px;border:1px solid #b68a394d;border-radius:3px}
+.poster-front span{font-size:11px;letter-spacing:5px}
+.poster-front b{font-family:Georgia,serif;font-size:35px;letter-spacing:2px;text-shadow:0 2px 16px #e5bd5955}
+.poster-front i{font-style:normal;font-size:6px;letter-spacing:2px;margin-top:7px;color:#c7a75e}
+.hero-glow{position:absolute;width:150px;height:150px;background:#c38d2a22;filter:blur(45px);border-radius:50%;z-index:-1}
+main{padding-top:21px}
+.library-intro{display:flex;align-items:end;gap:15px;margin:0 0 15px}
+.library-intro h2{font-size:20px;margin:0;color:#f1dfb7}
+.gold-line{height:1px;flex:1;margin-bottom:7px;background:linear-gradient(90deg,transparent,#92702f)}
+.toolbar{margin-bottom:20px}
+input,select{background:#121212;border:1px solid #51442b;border-radius:9px}
+input::placeholder{color:#827d72}
+input:focus,select:focus{border-color:#d2a94e;box-shadow:0 0 0 2px #d2a94e18}
+.section-head{margin:0 0 13px}
+.section-head h2{color:#f0dfb8;font-size:16px;margin:0}
+.count{background:#211a0c;border-color:#715728;color:#e6c36e}
+.grid{gap:13px}
+.movie,.panel{background:linear-gradient(155deg,#1b1a17,#101010 72%);border:1px solid #514123;border-radius:12px;box-shadow:0 7px 22px #0007}
+.movie{padding:9px;transition:transform .18s ease,border-color .18s ease}
+.movie:active{transform:scale(.985)}
+.poster{height:185px;border:1px solid #8e6b2e;border-radius:7px;background:radial-gradient(circle at 50% 30%,#49371a,#17130c 70%);box-shadow:inset 0 0 18px #0009,0 4px 12px #0008}
+.poster img{transition:transform .25s ease}
+.movie b{color:#f2e5c8;font-size:13px}
+.movie p{color:#b8ad96}
+button{background:linear-gradient(110deg,#f3d77f,#d0a344 60%,#a87826);border:1px solid #f5dc91;box-shadow:0 3px 12px #0007}
+button.secondary{background:#24221d;border-color:#554629}
+button.danger{background:linear-gradient(110deg,#6b2923,#421a18);border:1px solid #8c4033}
+.panel{padding:16px}
+.panel h2{color:#e8c56b}
+video{border:1px solid #4b3b20}
+.empty{background:#121212;border:1px dashed #69532b;color:#c4b99f}
+#status{color:#e8c56b}
+@media(min-width:600px){
+ .hero{min-height:250px;padding:25px 0}
+ .hero-copy h2{font-size:32px}
+ .hero-art{height:220px}
+ .poster-front{width:135px;height:190px}
+ .poster-back{width:125px;height:178px}
+ .poster{height:225px}
+}
+@media(max-width:370px){.premium-tag{font-size:7px;letter-spacing:1px}.hero-copy h2{font-size:21px}.hero-art{width:37%}}
+
 </style>
 </head>
 <body>
 <header>
   <div class="head-inner">
-    <div class="brand">
-      <div class="brand-mark">▶</div>
-      <div><h1>فیلم‌باز</h1><p>سینمای شخصی تو، همیشه همراه تو 🎬</p></div>
+    <div class="topline">
+      <div class="brand">
+        <div class="brand-mark">▶</div>
+        <div><h1>فیلم‌باز</h1><p>دنیای فیلم‌ها، در یک قاب</p></div>
+      </div>
+      <span class="premium-tag">YOUR PRIVATE CINEMA</span>
     </div>
-    <div class="header-note">به کتابخانه فیلم‌های خودت خوش اومدی؛ فیلم‌هات رو اضافه کن، پوستر بذار و هر زمان خواستی تماشا کن.</div>
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">سینمای خانگی تو</span>
+        <h2>هر فیلم،<br><em>یک تجربه تازه</em></h2>
+        <p>مجموعه شخصی‌ات را بساز، پوسترها را بچین و هر زمان خواستی تماشا کن.</p>
+        <a href="#addMovie" class="hero-link">ساخت کتابخانه من <span>←</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="poster-back"></div><div class="poster-front"><span>FILM</span><b>BAZ</b><i>PRIVATE CINEMA</i></div>
+        <div class="hero-glow"></div>
+      </div>
+    </div>
   </div>
 </header>
 <main>
+  <div class="library-intro">
+    <div><span class="eyebrow">COLLECTION</span><h2>کتابخانه فیلم‌های من</h2></div>
+    <span class="gold-line"></span>
+  </div>
   <div class="toolbar">
     <input id="search" placeholder="🔎 جست‌وجوی نام فیلم..." autocomplete="off">
     <select id="category">
@@ -71,7 +153,7 @@ label{display:block;margin-top:8px}
   </div>
 
   <div class="section-head">
-    <h2>کتابخانه من</h2>
+    <div><span class="eyebrow">MY WATCHLIST</span><h2>همه فیلم‌ها</h2></div>
     <span class="count" id="movieCount">۰ فیلم</span>
   </div>
   <div id="catalog" class="grid"><div class="empty">در حال بارگذاری…</div></div>
@@ -82,7 +164,8 @@ label{display:block;margin-top:8px}
     <video id="player" controls playsinline preload="metadata"></video>
   </div>
 
-  <div class="panel">
+  <div class="panel" id="addMovie">
+    <span class="eyebrow">ADD TO COLLECTION</span>
     <h2>＋ افزودن فیلم به کتابخانه</h2>
     <input id="adminTitle" placeholder="نام فیلم">
     <select id="adminCat">
