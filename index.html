@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -75,6 +76,55 @@ video{width:100%;max-height:65vh;margin-top:10px;background:#000;border:1px soli
 .status-label{display:block;margin:13px 0 5px;color:#ffe49a;font-size:13px}
 .status-select{border-color:#d5a13c;background:#17130c}
 .status-pill{display:inline-block;margin:5px 0;padding:5px 8px;border-radius:20px;background:#29200d;border:1px solid #a17b32;color:#ffe49a;font-size:10px}
+
+/* آمار سینمای من */
+.stats-panel{
+background:linear-gradient(145deg,#39290e,#17130d,#090909);
+border:1px solid #d5a13c;
+border-radius:16px;
+padding:16px;
+margin:20px 0;
+box-shadow:0 8px 25px #0009;
+}
+.stats-panel h2{color:#ffe49a;font-size:18px;margin:0 0 15px}
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+}
+.stat-card{
+background:#17130c;
+border:1px solid #8e6a2c;
+border-radius:12px;
+padding:13px 8px;
+text-align:center;
+}
+.stat-card span{display:block;color:#d8c398;font-size:11px;margin-bottom:8px}
+.stat-card strong{font-size:25px;color:#ffe49a}
+.progress-title{
+display:flex;
+justify-content:space-between;
+gap:8px;
+margin:17px 0 8px;
+font-size:12px;
+color:#ffe49a;
+}
+.progress-track{
+height:13px;
+background:#080808;
+border:1px solid #8e6a2c;
+border-radius:20px;
+overflow:hidden;
+}
+.progress-fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#a87520,#ffe49a,#d5a13c);
+border-radius:20px;
+transition:width .4s ease;
+}
+.stats-note{font-size:11px;color:#cbb98e;margin-top:10px;line-height:1.8}
+
 footer{text-align:center;padding:25px 10px;color:#a9905c;font-size:10px}
 @media(min-width:600px){
 .toolbar{grid-template-columns:1.5fr 1fr}
@@ -82,6 +132,7 @@ footer{text-align:center;padding:25px 10px;color:#a9905c;font-size:10px}
 .poster{height:220px}
 .featured{grid-template-columns:40% 1fr;align-items:center}
 .featured-poster{height:230px}
+.stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(min-width:850px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
@@ -142,6 +193,36 @@ footer{text-align:center;padding:25px 10px;color:#a9905c;font-size:10px}
 <option value="watched">🟢 تماشا کرده‌ام</option>
 </select>
 </div>
+
+<section class="stats-panel">
+<h2>📊 آمار سینمای من</h2>
+<div class="stats-grid">
+<div class="stat-card">
+<span>🎞️ کل فیلم‌ها</span>
+<strong id="statTotal">۰</strong>
+</div>
+<div class="stat-card">
+<span>🟢 تماشا شده</span>
+<strong id="statWatched">۰</strong>
+</div>
+<div class="stat-card">
+<span>🟡 در حال تماشا</span>
+<strong id="statWatching">۰</strong>
+</div>
+<div class="stat-card">
+<span>⚪ تماشا نشده</span>
+<strong id="statUnwatched">۰</strong>
+</div>
+</div>
+<div class="progress-title">
+<span>پیشرفت تماشای مجموعه</span>
+<strong id="statPercent">۰٪</strong>
+</div>
+<div class="progress-track">
+<div class="progress-fill" id="statProgress"></div>
+</div>
+<p class="stats-note" id="statsNote">هنوز فیلمی به کتابخانه اضافه نشده است.</p>
+</section>
 
 <div id="homeSections">
 <section class="section">
@@ -241,7 +322,7 @@ footer{text-align:center;padding:25px 10px;color:#a9905c;font-size:10px}
 <option value="">انتخاب ژانر</option><option>اکشن</option><option>کمدی</option><option>درام</option><option>ترسناک</option><option>عاشقانه</option><option>علمی تخیلی</option><option>ماجراجویی</option><option>جنایی</option><option>انیمیشن</option><option>مستند</option><option>سایر</option>
 </select>
 <label>امتیاز فیلم از ۱۰</label><input id="adminRating" type="number" min="0" max="10" step="0.5" placeholder="مثلاً ۸.۵">
-<label>خلاصه داستان</label><textarea id="adminStory" placeholder="داستان فیلم را اینجا بنویس..."></textarea>
+<label>خلاصه داستان</label><textarea id="adminStory" placeholder="داستان فیلم را اینجا بنوی..."></textarea>
 <label>فایل ویدئویی</label><input id="videoFile" type="file" accept="video/*">
 <p id="fileName" class="hint">هنوز فایلی انتخاب نشده</p>
 <label>پوستر فیلم (اختیاری)</label><input id="posterFile" type="file" accept="image/*">
@@ -372,6 +453,26 @@ $("watchStatusMessage").textContent="ذخیره انجام نشد: "+error.messa
 }
 }
 
+/* محاسبه و نمایش آمار کتابخانه */
+function updateStats(){
+const total=movies.length;
+const watched=movies.filter(m=>getWatchStatus(m)==="watched").length;
+const watching=movies.filter(m=>getWatchStatus(m)==="watching").length;
+const unwatched=movies.filter(m=>getWatchStatus(m)==="unwatched").length;
+const percent=total?Math.round((watched/total)*100):0;
+
+$("statTotal").textContent=total.toLocaleString("fa");
+$("statWatched").textContent=watched.toLocaleString("fa");
+$("statWatching").textContent=watching.toLocaleString("fa");
+$("statUnwatched").textContent=unwatched.toLocaleString("fa");
+$("statPercent").textContent=percent.toLocaleString("fa")+"٪";
+$("statProgress").style.width=percent+"%";
+
+$("statsNote").textContent=total
+?"تا الان "+watched.toLocaleString("fa")+" فیلم از "+total.toLocaleString("fa")+" فیلم را تماشا کرده‌ای."
+:"هنوز فیلمی به کتابخانه اضافه نشده است.";
+}
+
 function movieCard(movie){
 const url=movie.poster?URL.createObjectURL(movie.poster):null;
 if(url)posterUrls.push(url);
@@ -396,6 +497,8 @@ $(id).innerHTML=items.length?items.map(movieCard).join(""):`<div class="empty">$
 }
 
 function render(){
+updateStats();
+
 posterUrls.forEach(url=>URL.revokeObjectURL(url));
 posterUrls=[];
 const query=$("search").value.trim().toLocaleLowerCase("fa");
