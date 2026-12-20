@@ -50,6 +50,7 @@ select option{background:#17130c;color:white}
 .movie p{font-size:11px;color:#d0bd91;line-height:1.8;margin:6px 0}
 .movie button,button{width:100%;padding:11px;margin:4px 0;border-radius:9px;border:1px solid #ffe9a2;background:linear-gradient(115deg,#fff2b7,#d5a13c,#f9df91);color:#1b1305;font:inherit;font-weight:bold;cursor:pointer}
 button.secondary{background:#29241a;color:#f5dfaa;border:1px solid #b28a40}
+button.favorite{background:linear-gradient(115deg,#4b390f,#30230b);color:#ffe49a;border:1px solid #d5a13c}
 button.danger{background:#64251d;color:white;border:1px solid #bd6845}
 button:disabled{opacity:.5}
 .featured{display:grid;grid-template-columns:1fr;gap:14px;padding:14px;background:linear-gradient(120deg,#3b2a0d,#17130c,#090909);border:1px solid #e3b94f;border-radius:16px}
@@ -124,6 +125,10 @@ footer{text-align:center;padding:25px 10px;color:#a9905c;font-size:10px}
 <option value="rating">بالاترین امتیاز</option>
 <option value="title">نام فیلم: الف تا ی</option>
 </select>
+<select id="favoriteFilter">
+<option value="all">همه فیلم‌ها</option>
+<option value="favorites">⭐ فقط علاقه‌مندی‌ها</option>
+</select>
 </div>
 
 <div id="homeSections">
@@ -160,6 +165,7 @@ footer{text-align:center;padding:25px 10px;color:#a9905c;font-size:10px}
 <h2 id="detailsTitle"></h2>
 <div id="detailsInfo" class="details-info"></div>
 <button id="detailsPlay">▶ پخش فیلم</button>
+<button class="favorite" id="detailsFavorite">☆ افزودن به علاقه‌مندی‌ها</button>
 <button class="secondary" id="editToggle">✏️ ویرایش اطلاعات</button>
 
 <div class="edit-form" id="editForm">
@@ -283,7 +289,6 @@ const list=[...items];
 if(order==="newest"){
 return list.sort((a,b)=>(b.addedAt||0)-(a.addedAt||0));
 }
-
 if(order==="rating"){
 return list.sort((a,b)=>{
 const ar=a.rating===""||a.rating===undefined?-1:Number(a.rating);
@@ -291,25 +296,41 @@ const br=b.rating===""||b.rating===undefined?-1:Number(b.rating);
 return br-ar||(b.addedAt||0)-(a.addedAt||0);
 });
 }
-
 if(order==="title"){
 return list.sort((a,b)=>
 String(a.title||"").localeCompare(String(b.title||""),"fa")
 );
 }
-
 return list;
 }
+
+window.toggleFavorite=async id=>{
+const movie=movies.find(m=>m.id===id);
+if(!movie)return;
+try{
+await transaction("readwrite",store=>
+store.put({...movie,favorite:movie.favorite!==true})
+);
+await loadMovies();
+$("status").textContent=movie.favorite===true
+?"از علاقه‌مندی‌ها حذف شد."
+:"به علاقه‌مندی‌ها اضافه شد ⭐";
+}catch(error){
+$("status").textContent="ذخیره انجام نشد: "+error.message;
+}
+};
 
 function movieCard(movie){
 const url=movie.poster?URL.createObjectURL(movie.poster):null;
 if(url)posterUrls.push(url);
+const isFavorite=movie.favorite===true;
 return `<article class="movie">
 <div class="poster">${url?`<img src="${url}" alt="پوستر">`:"▶"}</div>
 <b>${safe(movie.title)}</b>
 <p>${safe(movie.category)} · ${formatSize(movie.size)}</p>
 <p class="rating">⭐ ${movie.rating!==undefined&&movie.rating!==""?safe(movie.rating):"بدون امتیاز"}/۱۰</p>
 <button onclick="openDetails(${movie.id})">جزئیات فیلم</button>
+<button class="favorite" onclick="toggleFavorite(${movie.id})">${isFavorite?"⭐ حذف از علاقه‌مندی‌ها":"☆ افزودن به علاقه‌مندی‌ها"}</button>
 <button class="secondary" onclick="playMovie(${movie.id})">تماشا</button>
 <button class="danger" onclick="deleteMovie(${movie.id})">حذف فیلم</button>
 </article>`;
@@ -323,18 +344,20 @@ posterUrls=[];
 const query=$("search").value.trim().toLocaleLowerCase("fa");
 const category=$("category").value;
 const order=$("sortOrder").value;
-const searching=query!==""||category!=="همه"||order!=="default";
+const favoriteFilter=$("favoriteFilter").value;
+const searching=query!==""||category!=="همه"||order!=="default"||favoriteFilter==="favorites";
 $("homeSections").style.display=searching?"none":"block";
 $("searchSection").style.display=searching?"block":"none";
 
 if(searching){
 const list=movies.filter(m=>
 (category==="همه"||m.category===category)&&
+(favoriteFilter!=="favorites"||m.favorite===true)&&
 String(m.title||"").toLocaleLowerCase("fa").includes(query)
 );
 const sortedList=sortCatalog(list);
 $("movieCount").textContent=sortedList.length.toLocaleString("fa")+" فیلم";
-$("catalogHeading").textContent=query||category!=="همه"?"نتایج جست‌وجو":"همه فیلم‌ها";
+$("catalogHeading").textContent=favoriteFilter==="favorites"?"⭐ فیلم‌های علاقه‌مندی":query||category!=="همه"?"نتایج جست‌وجو":"همه فیلم‌ها";
 fillGrid("catalog",sortedList,"فیلمی با این مشخصات پیدا نشد.");
 return;
 }
@@ -377,6 +400,8 @@ currentDetailsId=id;
 $("editForm").style.display="none";
 $("editToggle").style.display="block";
 $("detailsPlay").style.display="block";
+$("detailsFavorite").style.display="block";
+$("detailsFavorite").textContent=movie.favorite===true?"⭐ حذف از علاقه‌مندی‌ها":"☆ افزودن به علاقه‌مندی‌ها";
 $("editStatus").textContent="";
 if(detailsPosterUrl){URL.revokeObjectURL(detailsPosterUrl);detailsPosterUrl=null}
 const poster=$("detailsPoster");
@@ -384,10 +409,20 @@ if(movie.poster){detailsPosterUrl=URL.createObjectURL(movie.poster);poster.src=d
 else{poster.removeAttribute("src");poster.style.display="none"}
 $("detailsTitle").textContent=movie.title;
 const rating=movie.rating!==undefined&&movie.rating!==""?movie.rating+"/۱۰":"ثبت نشده";
-$("detailsInfo").textContent="دسته‌بندی: "+movie.category+"\nسال تولید: "+(movie.year||"ثبت نشده")+"\nژانر: "+(movie.genre||"ثبت نشده")+"\nامتیاز: ⭐ "+rating+"\nحجم فیلم: "+formatSize(movie.size)+"\n\nخلاصه داستان:\n"+(movie.story||"توضیحی ثبت نشده است.");
+$("detailsInfo").textContent="دسته‌بندی: "+movie.category+"\nسال تولید: "+(movie.year||"ثبت نشده")+"\nژانر: "+(movie.genre||"ثبت نشده")+"\nامتیاز: ⭐ "+rating+"\nحجم فیلم: "+formatSize(movie.size)+"\nعلاقه‌مندی: "+(movie.favorite===true?"⭐ بله":"خیر")+"\n\nخلاصه داستان:\n"+(movie.story||"توضیحی ثبت نشده است.");
 $("detailsPlay").onclick=()=>{playMovie(movie.id);closeDetails()};
 $("detailsOverlay").style.display="flex";
 };
+
+$("detailsFavorite").addEventListener("click",async()=>{
+if(currentDetailsId===null)return;
+await toggleFavorite(currentDetailsId);
+const movie=movies.find(m=>m.id===currentDetailsId);
+if(movie){
+$("detailsFavorite").textContent=movie.favorite===true?"⭐ حذف از علاقه‌مندی‌ها":"☆ افزودن به علاقه‌مندی‌ها";
+$("detailsInfo").textContent="دسته‌بندی: "+movie.category+"\nسال تولید: "+(movie.year||"ثبت نشده")+"\nژانر: "+(movie.genre||"ثبت نشده")+"\nامتیاز: ⭐ "+(movie.rating!==undefined&&movie.rating!==""?movie.rating+"/۱۰":"ثبت نشده")+"\nحجم فیلم: "+formatSize(movie.size)+"\nعلاقه‌مندی: "+(movie.favorite===true?"⭐ بله":"خیر")+"\n\nخلاصه داستان:\n"+(movie.story||"توضیحی ثبت نشده است.");
+}
+});
 
 function closeDetails(){
 $("detailsOverlay").style.display="none";
@@ -409,12 +444,14 @@ $("editStatus").textContent="";
 $("editForm").style.display="block";
 $("editToggle").style.display="none";
 $("detailsPlay").style.display="none";
+$("detailsFavorite").style.display="none";
 });
 
 $("cancelEdit").addEventListener("click",()=>{
 $("editForm").style.display="none";
 $("editToggle").style.display="block";
 $("detailsPlay").style.display="block";
+$("detailsFavorite").style.display="block";
 });
 
 $("saveEdit").addEventListener("click",async()=>{
@@ -485,7 +522,8 @@ try{
 await transaction("readwrite",store=>store.add({
 title,category:$("adminCat").value,year,genre:$("adminGenre").value,
 rating:ratingValue===""?"":Number(ratingValue),story:$("adminStory").value.trim(),
-file:selectedFile,poster:selectedPoster,size:selectedFile.size,addedAt:Date.now()
+file:selectedFile,poster:selectedPoster,size:selectedFile.size,addedAt:Date.now(),
+favorite:false
 }));
 $("adminTitle").value="";$("adminYear").value="";$("adminRating").value="";
 $("adminStory").value="";$("adminGenre").value="";$("videoFile").value="";$("posterFile").value="";
@@ -499,6 +537,7 @@ finally{$("add").disabled=false}
 $("search").addEventListener("input",render);
 $("category").addEventListener("change",render);
 $("sortOrder").addEventListener("change",render);
+$("favoriteFilter").addEventListener("change",render);
 
 (async()=>{
 try{
