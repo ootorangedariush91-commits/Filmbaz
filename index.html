@@ -19,7 +19,7 @@ button.danger{background:#642626;color:#fff}
 h2{color:#e5bd59;font-size:19px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .movie,.panel{background:#202020;padding:13px;border:1px solid #333;border-radius:12px}
-.poster{height:95px;background:linear-gradient(135deg,#302719,#171717);display:grid;place-items:center;font-size:34px;color:#e5bd59;border-radius:8px;margin-bottom:10px}
+.poster{height:150px;background:linear-gradient(135deg,#302719,#171717);display:grid;place-items:center;font-size:34px;color:#e5bd59;border-radius:8px;margin-bottom:10px;overflow:hidden}.poster img{width:100%;height:100%;object-fit:cover;display:block}
 .movie b{display:block;overflow-wrap:anywhere}
 .movie p{color:#bbb;font-size:13px;margin:7px 0}
 .movie button{width:100%}
@@ -67,6 +67,9 @@ video{width:100%;margin-top:10px;background:#000;border-radius:8px;max-height:65
     <p class="hint">فایل ویدئویی را از حافظه گوشی انتخاب کن. فایل در حافظه داخلی مرورگر برنامه ذخیره می‌شود و برای پخش دوباره به اینترنت نیاز ندارد.</p>
     <input id="videoFile" type="file" accept="video/*">
     <p id="fileName" class="hint">هنوز فایلی انتخاب نشده</p>
+    <label for="posterFile" class="hint">پوستر فیلم (اختیاری):</label>
+    <input id="posterFile" type="file" accept="image/*">
+    <p id="posterName" class="hint">هنوز پوستری انتخاب نشده</p>
     <button id="add">ذخیره فیلم</button>
     <p id="status" role="status"></p>
     <p class="hint">نکته: فضای خالی گوشی و محدودیت مرورگر مهم است. حذف داده‌های مرورگر یا پاک‌کردن اطلاعات برنامه می‌تواند کتابخانه محلی را پاک کند. از فایل‌های اصلی فیلم‌ها نسخه پشتیبان نگه دار.</p>
@@ -80,6 +83,8 @@ const STORE = "movies";
 const $ = id => document.getElementById(id);
 let db;
 let selectedFile = null;
+let selectedPoster = null;
+let posterUrls = [];
 let playerUrl = null;
 let movies = [];
 
@@ -117,21 +122,27 @@ function safe(value){
   }[char]));
 }
 function render(){
+  posterUrls.forEach(url=>URL.revokeObjectURL(url));
+  posterUrls=[];
   const query = $("search").value.trim().toLocaleLowerCase("fa");
   const category = $("category").value;
   const list = movies.filter(movie =>
     (category==="همه" || movie.category===category) &&
     movie.title.toLocaleLowerCase("fa").includes(query)
   );
-  $("catalog").innerHTML = list.length ? list.map(movie=>`
+  $("catalog").innerHTML = list.length ? list.map(movie=>{
+    const posterUrl = movie.poster ? URL.createObjectURL(movie.poster) : null;
+    if(posterUrl) posterUrls.push(posterUrl);
+    return `
     <article class="movie">
-      <div class="poster">▶</div>
+      <div class="poster">${posterUrl ? `<img src="${posterUrl}" alt="پوستر ${safe(movie.title)}">` : "▶"}</div>
       <b>${safe(movie.title)}</b>
       <p>${safe(movie.category)} · ${formatSize(movie.size)}</p>
       <button onclick="playMovie(${movie.id})">تماشا</button>
       <button class="danger" onclick="deleteMovie(${movie.id})">حذف فیلم</button>
     </article>
-  `).join("") : '<div class="empty">هنوز فیلمی در این دسته نیست.</div>';
+  `;
+  }).join("") : '<div class="empty">هنوز فیلمی در این دسته نیست.</div>';
 }
 function formatSize(bytes){
   if(!bytes) return "حجم نامشخص";
@@ -164,6 +175,12 @@ window.deleteMovie = async id => {
     $("status").textContent="فیلم حذف شد.";
   }catch(error){ $("status").textContent="حذف انجام نشد: "+error.message; }
 };
+$("posterFile").addEventListener("change",()=>{
+  selectedPoster = $("posterFile").files[0] || null;
+  $("posterName").textContent = selectedPoster
+    ? `پوستر انتخاب شد: ${selectedPoster.name}`
+    : "هنوز پوستری انتخاب نشده";
+});
 $("videoFile").addEventListener("change",()=>{
   selectedFile = $("videoFile").files[0] || null;
   $("fileName").textContent = selectedFile
@@ -182,13 +199,17 @@ $("add").addEventListener("click",async()=>{
       title,
       category:$("adminCat").value,
       file:selectedFile,
+      poster:selectedPoster,
       size:selectedFile.size,
       addedAt:Date.now()
     }));
     $("adminTitle").value="";
     $("videoFile").value="";
+    $("posterFile").value="";
     $("fileName").textContent="هنوز فایلی انتخاب نشده";
+    $("posterName").textContent="هنوز پوستری انتخاب نشده";
     selectedFile=null;
+    selectedPoster=null;
     await loadMovies();
     $("status").textContent="فیلم با موفقیت در کتابخانه گوشی ذخیره شد.";
   }catch(error){
